@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KlarBrief</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"KlarBrief Aargau","short_name":"KlarBrief","start_url":"./","display":"standalone","background_color":"#1a1714","theme_color":"#b07d18","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b07d18'/%3E%3Ctext y='.85em' x='50' text-anchor='middle' font-size='65'%3E%E2%9A%93%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'/>
+  <meta name="theme-color" content="#f7f2ea" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#f7f2ea; --bg2:#ede7d9; --card:#fff; --ink:#1c1a16; --ink2:#6b6050; --border:#ddd6c6;
+      --gold:#b07d18; --gold-l:#fdf4dc; --red:#c0392b; --red-l:#fdecea; --green:#2a6b48; --green-l:#e8f5ee;
+      --orange:#b86018; --orange-l:#fef0e4; --blue:#1a4870; --blue-l:#e8f0fa; --r:16px; --nav-h:70px;
+    }
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1814;--bg2:#252018;--card:#2c2720;--ink:#f0ead8;--ink2:#a89880;--border:#3c3228;--gold:#d4a030;--gold-l:#2c2212;--red:#e05545;--red-l:#2c1612;--green:#4a9b6a;--green-l:#102018;--orange:#d4782a;--orange-l:#2c1a0a;--blue:#5a90c0;--blue-l:#101e2e;}}
+    :root[data-theme="dark"]{--bg:#1c1814;--bg2:#252018;--card:#2c2720;--ink:#f0ead8;--ink2:#a89880;--border:#3c3228;--gold:#d4a030;--gold-l:#2c2212;--red:#e05545;--red-l:#2c1612;--green:#4a9b6a;--green-l:#102018;--orange:#d4782a;--orange-l:#2c1a0a;--blue:#5a90c0;--blue-l:#101e2e;}
+    :root[data-theme="light"]{--bg:#f7f2ea;--bg2:#ede7d9;--card:#fff;--ink:#1c1a16;--ink2:#6b6050;--border:#ddd6c6;--gold:#b07d18;--gold-l:#fdf4dc;--red:#c0392b;--red-l:#fdecea;--green:#2a6b48;--green-l:#e8f5ee;--orange:#b86018;--orange-l:#fef0e4;--blue:#1a4870;--blue-l:#e8f0fa;}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1814;--bg2:#252018;--card:#2c2720;--ink:#f0ead8;--ink2:#a89880;--border:#3c3228;--gold:#d4a030;--gold-l:#2c2212;--red:#e05545;--red-l:#2c1612;--green:#4a9b6a;--green-l:#102018;--orange:#d4782a;--orange-l:#2c1a0a;--blue:#5a90c0;--blue-l:#101e2e;}}
+    :root[data-theme="dark"]{--bg:#1c1814;--bg2:#252018;--card:#2c2720;--ink:#f0ead8;--ink2:#a89880;--border:#3c3228;--gold:#d4a030;--gold-l:#2c2212;--red:#e05545;--red-l:#2c1612;--green:#4a9b6a;--green-l:#102018;--orange:#d4782a;--orange-l:#2c1a0a;--blue:#5a90c0;--blue-l:#101e2e;}
+    :root[data-theme="light"]{--bg:#f7f2ea;--bg2:#ede7d9;--card:#fff;--ink:#1c1a16;--ink2:#6b6050;--border:#ddd6c6;--gold:#b07d18;--gold-l:#fdf4dc;--red:#c0392b;--red-l:#fdecea;--green:#2a6b48;--green-l:#e8f5ee;--orange:#b86018;--orange-l:#fef0e4;--blue:#1a4870;--blue-l:#e8f0fa;}
+    /* Dark mode - auto from system */
+    @media(prefers-color-scheme:dark){
+      :root:not([data-theme="light"]){
+        --bg:#1a1714; --bg2:#242018; --card:#2a2520; --ink:#f0ead8; --ink2:#a89880;
+        --border:#3a3228; --gold:#d4a030; --gold-l:#2a2010; --red:#e05545; --red-l:#2a1510;
+        --green:#4a9b6a; --green-l:#0f2018; --orange:#d4782a; --orange-l:#2a1808;
+        --blue:#4a80b0; --blue-l:#0f1e2e;
+      }
+    }
+    /* Manual dark mode override */
+    :root[data-theme="dark"]{
+      --bg:#1a1714; --bg2:#242018; --card:#2a2520; --ink:#f0ead8; --ink2:#a89880;
+      --border:#3a3228; --gold:#d4a030; --gold-l:#2a2010; --red:#e05545; --red-l:#2a1510;
+      --green:#4a9b6a; --green-l:#0f2018; --orange:#d4782a; --orange-l:#2a1808;
+      --blue:#4a80b0; --blue-l:#0f1e2e;
+    }
+    :root[data-theme="light"]{
+      --bg:#f7f2ea; --bg2:#ede7d9; --card:#fff; --ink:#1c1a16; --ink2:#6b6050; --border:#ddd6c6;
+      --gold:#b07d18; --gold-l:#fdf4dc; --red:#c0392b; --red-l:#fdecea; --green:#2a6b48; --green-l:#e8f5ee;
+      --orange:#b86018; --orange-l:#fef0e4; --blue:#1a4870; --blue-l:#e8f0fa;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;scrollbar-width:none}
+    *::-webkit-scrollbar{display:none}
+    html,body{width:100%;height:100%;overflow:hidden;background:#1a1714} :root[data-theme="light"] body, :root:not([data-theme="dark"]) body{background:#1a1714}
+    body{font-family:'Manrope',sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center}
+    .phone{width:min(100vw,390px);height:min(100vh,844px);background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+    @media (min-width:420px){.phone{border-radius:44px;border:8px solid #0d0b09}}
+    .sb{padding:13px 24px 6px;display:flex;justify-content:space-between;align-items:center;background:var(--bg);flex-shrink:0}
+    .sb-t{font-size:.86rem;font-weight:700}.sb-i{font-size:.7rem;display:flex;gap:5px}
+    .screens{flex:1;position:relative;overflow:hidden}
+    .screen{position:absolute;inset:0;overflow-y:auto;background:var(--bg);padding-bottom:calc(var(--nav-h) + 16px);transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1)}
+    .screen.active{transform:translateX(0)} .screen.prev{transform:translateX(-28%)} #s-home{transform:translateX(0)}
+    .nav{height:var(--nav-h);display:flex;background:var(--card);border-top:1px solid var(--border);box-shadow:0 -3px 14px rgba(28,26,22,.07);padding-bottom:env(safe-area-inset-bottom,0);flex-shrink:0}
+    .nt{flex:1;border:none;background:none;font-family:'Manrope',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;cursor:pointer}
+    .nt-i{font-size:1.3rem;transition:transform .2s}.nt.active .nt-i{transform:scale(1.1)}
+    .nt-l{font-size:.58rem;font-weight:700;color:var(--ink2)}.nt.active .nt-l{color:var(--gold)}
+    .nt-dot{position:absolute;top:7px;right:calc(50% - 14px);width:6px;height:6px;background:var(--red);border-radius:50%;border:2px solid var(--card)}
+
+```
+/* HEAD */
+.head{padding:18px}.title{font-family:'Lora',serif;font-size:1.6rem;font-weight:600;line-height:1.15}.title em{font-style:italic;color:var(--gold)}
+.sub{font-size:.79rem;color:var(--ink2);margin-top:4px;line-height:1.5}
+
+/* HOME */
+.h-head{padding:16px 18px 0;display:flex;justify-content:space-between;align-items:flex-start}
+.h-greet{font-family:'Lora',serif;font-size:1.5rem;font-weight:600;line-height:1.2}.h-greet em{font-style:italic;color:var(--gold)}
+.h-date{font-size:.76rem;color:var(--ink2);margin-top:3px}
+.avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-family:'Lora',serif;cursor:pointer}
+.section{padding:0 18px;margin-bottom:14px}
+.section-title{font-family:'Lora',serif;font-size:1.05rem;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.section-link{font-size:.74rem;font-weight:700;color:var(--gold);cursor:pointer;font-family:'Manrope',sans-serif}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px}
+.alert{margin:14px 18px;padding:13px 15px;display:flex;gap:11px;background:var(--red-l);border:1px solid rgba(192,57,43,.2);border-radius:16px;cursor:pointer}
+.alert-title{font-size:.86rem;font-weight:700;color:var(--red)}.alert-sub{font-size:.76rem;color:var(--ink2);line-height:1.45}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;padding:0 18px;margin-bottom:18px}
+.stat{padding:12px 10px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:14px}
+.stat-v{font-family:'Lora',serif;font-size:1.25rem;font-weight:600}
+.green{color:var(--green)}.red{color:var(--red)}.orange{color:var(--orange)}
+.stat-l{font-size:.62rem;color:var(--ink2);line-height:1.3;margin-top:3px}
+.mini-list{margin:0 18px 18px;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.mini-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer}.mini-row:last-child{border-bottom:none}
+.mini-icon{font-size:1.1rem;width:28px;text-align:center}.mini-name{font-size:.82rem;font-weight:500;flex:1}
+.mini-bar{width:80px;height:6px;background:var(--bg2);border-radius:999px;overflow:hidden;position:relative}
+.mini-fill{position:absolute;top:0;left:0;height:100%;border-radius:999px;transition:width .6s}
+.mini-pct{width:32px;text-align:right;font-size:.72rem;font-weight:700}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 18px 8px}
+.quick-btn{padding:15px 13px;display:flex;flex-direction:column;gap:5px;background:var(--card);border:1px solid var(--border);border-radius:14px;cursor:pointer}
+.quick-i{font-size:1.35rem}.quick-l{font-size:.8rem;font-weight:600;line-height:1.3}
+
+/* BUTTONS */
+.btn-p,.btn-s{font-family:'Manrope',sans-serif;border-radius:13px;cursor:pointer;font-weight:700}
+.btn-p{width:100%;border:none;background:var(--ink);color:#fff;padding:15px;font-size:.94rem}
+.btn-s{border:1px solid var(--border);background:var(--bg2);color:var(--ink);padding:12px 10px;font-size:.82rem}
+.btn-p:active,.btn-s:active{transform:scale(.98)}
+
+/* SCAN */
+.upload{margin:0 18px 10px;min-height:150px;border:2px dashed var(--border);border-radius:18px;background:var(--card);position:relative;text-align:center;padding:26px 18px;cursor:pointer}
+.upload.has-file{border-style:solid;border-color:var(--green);padding:0;overflow:hidden}
+.upload input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload img{width:100%;max-height:190px;display:block;object-fit:cover}
+.u-icon{font-size:2.3rem;margin-bottom:8px}.u-t{font-size:.88rem;font-weight:600;margin-bottom:3px}.u-s{font-size:.74rem;color:var(--ink2)}
+.pdf-box{min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 18px;gap:8px}
+.pdf-name{font-size:.86rem;font-weight:700;word-break:break-word;padding:0 16px}
+.remove-file{position:absolute;top:8px;right:8px;width:26px;height:26px;border:none;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:none;align-items:center;justify-content:center;z-index:4;cursor:pointer}
+.chips{display:flex;gap:7px;padding:0 18px 10px;overflow-x:auto}
+.chip{flex-shrink:0;padding:7px 13px;border-radius:999px;border:1.5px solid var(--border);background:var(--card);color:var(--ink2);font-size:.76rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ta{display:block;width:calc(100% - 36px);margin:0 18px 12px;height:120px;border:1px solid var(--border);border-radius:13px;background:var(--card);padding:13px 15px;font-family:'Manrope',sans-serif;font-size:.86rem;line-height:1.6;resize:none;outline:none}
+.ta:focus{border-color:var(--ink)}.ta::placeholder{color:#bbb}
+.privacy-box{margin:0 18px 12px;padding:12px 13px;background:var(--blue-l);border:1px solid rgba(26,72,112,.12);border-radius:14px}
+.privacy-title{font-size:.78rem;font-weight:800;color:var(--blue);margin-bottom:4px}
+.privacy-sub{font-size:.74rem;color:var(--ink2);line-height:1.45}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 18px 20px}
+.action-grid .btn-p,.action-grid .btn-s{width:100%}
+
+/* LOADING */
+#s-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--ink);padding-bottom:0 !important}
+.l-orb{width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--gold),transparent,var(--gold));position:relative;animation:spin 1.4s linear infinite;margin-bottom:24px}
+.l-orb:after{content:'📄';position:absolute;inset:7px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.l-title{font-family:'Lora',serif;font-size:1.4rem;font-style:italic;color:#fff;margin-bottom:28px}
+.steps{display:flex;flex-direction:column;gap:5px;width:260px}
+.step{display:flex;align-items:center;gap:11px;padding:9px 13px;border-radius:11px;font-size:.82rem;color:rgba(255,255,255,.3)}
+.step.going{color:#fff;background:rgba(255,255,255,.08)}.step.done{color:rgba(176,125,24,.9)}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15)}
+.step.going .dot{background:var(--gold)}.step.done .dot{background:var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* RESULT */
+.res-top{padding:15px 18px 10px;display:flex;align-items:center;gap:11px}
+.back{width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.res-title{font-family:'Lora',serif;font-size:1rem;font-weight:600}
+.prio{margin:0 18px 13px;padding:13px 15px;border-radius:13px;display:flex;gap:11px;align-items:flex-start}
+.prio.urgent{background:var(--red-l);border:1px solid rgba(192,57,43,.2)}
+.prio.soon{background:var(--orange-l);border:1px solid rgba(184,96,24,.2)}
+.prio.low{background:var(--green-l);border:1px solid rgba(42,107,72,.2)}
+.prio-ico{font-size:1.5rem}
+.prio-lbl{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.urgent .prio-lbl{color:var(--red)}.soon .prio-lbl{color:var(--orange)}.low .prio-lbl{color:var(--green)}
+.prio-title{font-size:.9rem;font-weight:700}.prio-sub{font-size:.76rem;color:var(--ink2);line-height:1.4}
+.panel{margin:0 18px 12px;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.panel-h{padding:11px 15px 9px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--border);cursor:pointer}
+.panel-t{font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);flex:1}
+.panel-c{font-size:.7rem;color:var(--ink2);transition:transform .2s}.panel-h.open .panel-c{transform:rotate(180deg)}
+.panel-b{padding:13px 15px;display:none}.panel-b.open{display:block}
+.text{font-size:.86rem;line-height:1.65}.text p{margin-bottom:7px}.text p:last-child{margin-bottom:0}
+.cal{display:flex;align-items:center;gap:13px;padding:11px;background:var(--bg);border-radius:11px;margin-bottom:8px}
+.cal-box{width:50px;height:54px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cal-box.urgent{background:var(--red)}.cal-box.soon{background:var(--orange)}.cal-box.low{background:var(--green)}
+.cal-m{font-size:.56rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.cal-d{font-family:'Lora',serif;font-size:1.6rem;color:#fff;line-height:1}
+.todo-list{display:flex;flex-direction:column;gap:5px}
+.todo{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;background:var(--bg);border-radius:9px;cursor:pointer}
+.todo-box{width:19px;height:19px;border-radius:5px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.68rem}
+.todo.checked .todo-box{background:var(--green);border-color:var(--green);color:#fff}
+.todo.checked .todo-text{text-decoration:line-through;color:var(--ink2)}.todo-text{font-size:.83rem;line-height:1.5}
+.letter{background:var(--bg);border-radius:11px;padding:13px;font-size:.8rem;line-height:1.8;white-space:pre-line;border-left:3px solid var(--gold)}
+.copy-row{display:flex;gap:7px;margin-top:10px}
+.small{flex:1;padding:9px;border-radius:9px;border:none;font-family:'Manrope',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer}
+.small.dark{background:var(--ink);color:#fff}.small.light{background:var(--bg2);color:var(--ink);border:1px solid var(--border)}
+.proof-list{display:flex;flex-direction:column;gap:8px}
+.proof{display:flex;gap:10px;padding:10px 11px;background:var(--bg);border-radius:10px}
+.proof-n{min-width:24px;height:24px;border-radius:8px;background:var(--gold-l);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:700}
+.proof-title{font-size:.82rem;font-weight:700}.proof-sub{font-size:.73rem;color:var(--ink2);line-height:1.45}
+.save-bar{margin:0 18px 18px;display:flex;gap:7px}
+
+/* RESPONSE */
+.response-container{margin:0 18px 14px;background:var(--card);border:1.5px solid var(--blue);border-radius:16px;padding:15px}
+.response-container.show{display:block}
+.response-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.response-header-ico{font-size:1.2rem}
+.response-header-title{font-family:'Lora',serif;font-size:1rem;font-weight:600;color:var(--blue);flex:1}
+.response-header-badge{font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:rgba(41,128,185,.12);color:var(--blue);padding:2px 8px;border-radius:999px}
+#response-text{width:100%;height:190px;border:1.5px solid var(--border);border-radius:12px;padding:12px;font-family:'Lora',serif;font-size:.84rem;line-height:1.65;resize:none;background:var(--bg);color:var(--ink);outline:none;box-sizing:border-box;transition:border-color .2s}
+#response-text:focus{border-color:var(--blue)}
+.response-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.response-actions .btn-wa{background:#25D366;color:#fff;border:none;border-radius:11px;padding:12px;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.response-actions .btn-mail{background:var(--ink2);color:#fff;border:none;border-radius:11px;padding:12px;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.response-actions .btn-copy{background:var(--blue);color:#fff;border:none;border-radius:11px;padding:13px;font-size:.86rem;font-weight:700;cursor:pointer;grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:7px}
+.response-actions button:active{filter:brightness(.88)}
+.response-char-count{font-size:.68rem;color:var(--ink2);text-align:right;margin-top:4px}
+.btn-print{width:100%;margin-top:8px;padding:12px;border-radius:11px;background:#fff;color:var(--ink);border:1.5px solid var(--border);font-size:.84rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn-print:active{background:var(--bg2)}
+
+/* BUDGET */
+.balance{margin:0 18px 14px;background:var(--ink);border-radius:18px;padding:18px 20px;color:#fff;position:relative;overflow:hidden}
+.balance:before{content:'';position:absolute;top:-28px;right:-28px;width:110px;height:110px;background:rgba(255,255,255,.04);border-radius:50%}
+.bal-lbl{font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.45;margin-bottom:3px}
+.bal-amt{font-family:'Lora',serif;font-size:2.2rem;font-weight:600;font-style:italic;line-height:1;margin-bottom:14px}
+.bal-amt.pos{color:#7febb0}.bal-amt.neg{color:#f09090}
+.bal-row{display:flex}.bal-col{flex:1}
+.bal-col:first-child{border-right:1px solid rgba(255,255,255,.1);padding-right:14px}.bal-col:last-child{padding-left:14px}
+.bal-k{font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.4;margin-bottom:2px}
+.bal-v{font-family:'Lora',serif;font-size:1.15rem;font-weight:600}.bal-v.g{color:#7febb0}.bal-v.r{color:#f09090}
+.month-nav{padding:0 18px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.mn{width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mn-label{font-family:'Lora',serif;font-size:1rem;font-weight:600;flex:1}.mn-days{font-size:.7rem;color:var(--ink2)}
+.stack{margin:0 18px 14px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px}
+.stack-bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--bg2);margin-bottom:10px}
+.seg{height:100%;transition:width .8s ease}
+.stack-leg{display:flex;flex-wrap:wrap;gap:7px}
+.leg{display:flex;align-items:center;gap:4px;font-size:.66rem;color:var(--ink2)}.leg-dot{width:7px;height:7px;border-radius:50%}
+.cat-list{padding:0 18px;margin-bottom:14px}
+.cat-row{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:12px 13px;margin-bottom:7px;cursor:pointer}
+.cat-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.cat-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.cat-name{font-size:.86rem;font-weight:600}.cat-detail{font-size:.7rem;color:var(--ink2)}
+.cat-right{text-align:right;margin-left:auto}
+.cat-sv{font-family:'Lora',serif;font-size:.95rem;font-weight:600}.cat-bv{font-size:.7rem;color:var(--ink2)}
+.cat-bar{height:6px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.cat-fill{height:100%;transition:width .8s ease}
+.cat-foot{display:flex;justify-content:space-between;align-items:center;margin-top:5px}
+.cat-rem{font-size:.7rem;font-weight:700}.cat-pct{font-size:.68rem;color:var(--ink2)}
+.filter-row{display:flex;gap:6px;padding:0 18px 10px;overflow-x:auto}
+.fpill{flex-shrink:0;padding:7px 13px;border-radius:999px;font-size:.74rem;font-weight:600;border:1.5px solid var(--border);background:var(--card);color:var(--ink2);cursor:pointer}
+.fpill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tx-list{padding:0 18px}
+.tx-lbl{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:9px 1px 5px}
+.tx{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:6px;cursor:pointer}
+.tx-dot{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.tx-main{flex:1;min-width:0}.tx-name{font-size:.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-sub{font-size:.7rem;color:var(--ink2);margin-top:1px}.tx-right{text-align:right}
+.tx-amt{font-family:'Lora',serif;font-size:.98rem;font-weight:600}
+.tx-amt.out{color:var(--red)}.tx-amt.in{color:var(--green)}.tx-date{font-size:.66rem;color:var(--ink2);margin-top:1px}
+
+/* ADD */
+.toggle{display:flex;background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:3px;margin:0 18px 14px}
+.tt{flex:1;padding:10px;border:none;border-radius:8px;background:transparent;color:var(--ink2);font-family:'Manrope',sans-serif;font-size:.84rem;font-weight:700;cursor:pointer}
+.tt.active.out{background:var(--red);color:#fff}.tt.active.in{background:var(--green);color:#fff}
+.amount{margin:0 18px 14px;background:var(--card);border:1px solid var(--border);border-radius:15px;padding:15px 17px;display:flex;align-items:center;gap:7px}
+.amount-cur{font-family:'Lora',serif;font-size:1.5rem;font-weight:600;color:var(--ink2)}
+.amount-inp{flex:1;border:none;outline:none;background:transparent;font-family:'Lora',serif;font-size:1.9rem;font-weight:600;color:var(--ink)}
+.amount-inp::placeholder{color:var(--border)}
+.field{padding:0 18px;margin-bottom:11px}
+.field-l{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:5px}
+.field-inp{width:100%;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:12px 13px;font-family:'Manrope',sans-serif;font-size:.88rem;color:var(--ink);outline:none}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 18px;margin-bottom:13px}
+.cat-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 3px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;cursor:pointer}
+.cat-btn.sel{border-color:var(--ink);background:var(--ink)}.cat-btn-i{font-size:1.2rem}
+.cat-btn-l{font-size:.6rem;font-weight:700;color:var(--ink2);text-align:center;line-height:1.2}.cat-btn.sel .cat-btn-l{color:#fff}
+.recur{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;background:var(--card);border:1px solid var(--border);border-radius:11px;margin:0 18px 13px;cursor:pointer}
+.recur-l{display:flex;align-items:center;gap:9px}
+.switch{width:42px;height:25px;background:var(--border);border-radius:13px;position:relative;transition:background .2s}
+.switch.on{background:var(--green)}
+.switch:after{content:'';position:absolute;top:2.5px;left:2.5px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.switch.on:after{transform:translateX(17px)}
+
+/* CASES */
+.case-item{margin:0 18px 8px;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:13px 15px;display:flex;align-items:center;gap:11px;cursor:pointer}
+.case-emo{font-size:1.4rem}.case-main{flex:1;min-width:0}
+.case-name{font-size:.87rem;font-weight:700;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case-meta{font-size:.7rem;color:var(--ink2)}.case-line{font-size:.72rem;color:var(--ink2);margin-top:4px}
+.empty{padding:44px 18px;text-align:center;color:var(--ink2);font-size:.86rem;line-height:1.6}
+.empty-i{font-size:2.8rem;margin-bottom:12px;opacity:.35}
+
+/* MODALS */
+.modal{position:absolute;inset:0;background:rgba(28,26,22,.55);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.open{opacity:1;pointer-events:all}
+.sheet{width:100%;max-height:85%;overflow-y:auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 20px 28px;transform:translateY(30px);transition:transform .28s cubic-bezier(.4,0,.2,1)}
+.modal.open .sheet{transform:translateY(0)}
+.handle{width:38px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 14px}
+.m-title{font-family:'Lora',serif;font-size:1.15rem;font-weight:600;margin-bottom:13px}
+.m-sub{font-size:.78rem;color:var(--ink2);line-height:1.55;margin-bottom:10px}
+.m-row{display:flex;gap:8px;margin-top:12px}
+.m-card{background:var(--bg);border-radius:11px;padding:12px 13px;margin-bottom:10px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}.kv:last-child{border-bottom:none}
+.kv-k{font-size:.72rem;font-weight:700;color:var(--ink2)}.kv-v{text-align:right;font-size:.84rem;font-weight:600;max-width:65%;word-break:break-word}
+
+/* TOAST */
+.toast{position:absolute;bottom:calc(var(--nav-h) + 13px);left:50%;transform:translateX(-50%) translateY(8px);background:var(--ink);color:#fff;padding:8px 18px;border-radius:999px;font-size:.79rem;font-weight:600;opacity:0;transition:all .22s;pointer-events:none;white-space:nowrap;z-index:300}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* FRIST CARDS */
+.frist-grid{display:flex;flex-direction:column;gap:8px;padding:0 18px 6px}
+.frist-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;cursor:pointer;transition:transform .15s}
+.frist-card:active{transform:scale(.98)}
+.frist-left{width:60px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:13px 6px;gap:1px}
+.frist-day{font-family:'Lora',serif;font-size:1.55rem;font-weight:600;color:#fff;line-height:1}
+.frist-mon{font-size:.54rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.frist-left.urgent{background:var(--red)}.frist-left.soon{background:var(--orange)}.frist-left.low{background:var(--green)}.frist-left.none{background:var(--ink2)}
+.frist-body{flex:1;padding:11px 13px;min-width:0;border-left:1px solid var(--border)}
+.frist-top{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.frist-ico{font-size:1.05rem;flex-shrink:0}
+.frist-name{font-size:.88rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.frist-badge{flex-shrink:0;font-size:.58rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.frist-badge.urgent{background:var(--red-l);color:var(--red)}.frist-badge.soon{background:var(--orange-l);color:var(--orange)}.frist-badge.low{background:var(--green-l);color:var(--green)}
+.frist-sub{font-size:.71rem;color:var(--ink2);line-height:1.4}
+.frist-empty{padding:18px;background:var(--card);border:1px solid var(--border);border-radius:16px;font-size:.82rem;color:var(--ink2);text-align:center;line-height:1.6}
+
+/* ENTRY MODAL */
+.entry-edit,.entry-del{width:28px;height:28px;border-radius:8px;border:none;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.entry-edit{background:var(--gold-l);color:var(--gold)}.entry-del{background:var(--red-l);color:var(--red)}
+.entry-edit:active,.entry-del:active{transform:scale(.92)}
+.entry-empty{padding:18px;text-align:center;font-size:.82rem;color:var(--ink2)}
+.modal-budget-sum{font-size:.78rem;color:var(--ink2);margin-bottom:14px}
+.entry-row{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--border)}
+.entry-row:last-child{border-bottom:none}
+.entry-main{flex:1;min-width:0}.entry-label{font-size:.84rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entry-meta{font-size:.68rem;color:var(--ink2);margin-top:1px}
+.entry-amt{font-family:'Lora',serif;font-size:.88rem;font-weight:600;flex-shrink:0;margin-right:4px}
+.entry-amt.out{color:var(--red)}.entry-amt.in{color:var(--green)}
+
+/* SCHUTZ-WALL */
+.schutz-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--green);border-radius:16px;padding:15px;margin:0 18px 14px}
+.schutz-title{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.schutz-wall-bg{width:100%;height:22px;background:var(--bg2);border-radius:999px;overflow:hidden;position:relative;margin:8px 0}
+.schutz-wall-min{height:100%;border-radius:999px 0 0 999px;background:var(--green);transition:width .7s cubic-bezier(.4,0,.2,1);position:absolute;left:0;top:0}
+.schutz-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;margin-bottom:4px}
+.schutz-row b{font-family:'Lora',serif;font-size:.95rem}
+.schutz-alert{margin-top:10px;padding:9px 12px;border-radius:10px;font-size:.76rem;line-height:1.5;font-weight:500}
+.schutz-alert.safe{background:var(--green-l);color:var(--green)}
+.schutz-alert.warn{background:var(--red-l);color:var(--red)}
+.schutz-alert.partial{background:var(--orange-l);color:var(--orange)}
+.schutz-link{font-size:.72rem;color:var(--gold);cursor:pointer;text-decoration:underline;margin-top:6px;display:inline-block}
+
+/* MODUL */
+.mod-betreibung{--mod:#c0392b;--mod-l:rgba(192,57,43,.1)}
+.mod-kk{--mod:#27ae60;--mod-l:rgba(39,174,96,.1)}
+.mod-rav{--mod:#2980b9;--mod-l:rgba(41,128,185,.1)}
+.mod-wohnen{--mod:#8e44ad;--mod-l:rgba(142,68,173,.1)}
+.mod-steuer{--mod:#d68910;--mod-l:rgba(214,137,16,.1)}
+.mod-allgemein{--mod:#6b6050;--mod-l:rgba(107,96,80,.1)}
+.result-modul-bar{padding:8px 12px;border-radius:10px;font-size:.78rem;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;background:var(--mod-l);color:var(--mod)}
+.budget-impact-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.budget-impact-row:last-child{border:none}
+.impact-type-in{color:var(--green);font-weight:700}.impact-type-out{color:var(--red);font-weight:700}
+.auto-tag{font-size:.62rem;background:var(--gold-l);color:var(--gold);padding:2px 6px;border-radius:4px;font-weight:700;margin-left:4px}
+
+/* MASSNAHMEN */
+.massnahmen-list{display:flex;flex-direction:column;gap:7px;padding:0 18px 6px}
+.ma-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:transform .15s;position:relative;overflow:hidden}
+.ma-card:active{transform:scale(.98)}
+.ma-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px}
+.ma-card.urgent::before{background:var(--red)}.ma-card.soon::before{background:var(--orange)}.ma-card.low::before{background:var(--green)}.ma-card.allgemein::before{background:var(--ink2)}
+.ma-ico{font-size:1.5rem;flex-shrink:0;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.ma-ico.urgent{background:rgba(192,57,43,.1)}.ma-ico.soon{background:rgba(230,126,34,.1)}.ma-ico.low{background:rgba(42,107,72,.1)}.ma-ico.allgemein{background:var(--bg2)}
+.ma-body{flex:1;min-width:0}
+.ma-title{font-size:.88rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.ma-meta{font-size:.7rem;color:var(--ink2);display:flex;gap:6px;align-items:center}
+.ma-module{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px}
+.ma-module.betreibung{background:rgba(192,57,43,.12);color:var(--red)}.ma-module.kk{background:rgba(39,174,96,.12);color:var(--green)}
+.ma-module.rav,.ma-module.allgemein{background:var(--bg2);color:var(--ink2)}.ma-module.steuer{background:rgba(214,137,16,.12);color:#d68910}
+.ma-right{text-align:right;flex-shrink:0}.ma-date{font-size:.68rem;color:var(--ink2);margin-bottom:3px}
+.ma-status{font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:999px}
+.ma-status.offen{background:rgba(230,126,34,.12);color:var(--orange)}.ma-status.erledigt{background:rgba(42,107,72,.12);color:var(--green)}
+.ma-empty{padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:14px;margin:0 18px;font-size:.82rem;color:var(--ink2);text-align:center;line-height:1.6}
+
+/* NEUE KATEGORIE */
+.newcat-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 3px;background:var(--bg);border:1.5px dashed var(--gold);border-radius:12px;cursor:pointer}
+.newcat-btn:active{transform:scale(.95)}.newcat-btn-i{font-size:1.2rem}
+.newcat-btn-l{font-size:.6rem;font-weight:700;color:var(--gold);text-align:center;line-height:1.2}
+.emoji-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 14px}
+.emoji-opt{font-size:1.4rem;text-align:center;padding:7px 2px;border-radius:10px;cursor:pointer;border:2px solid transparent}
+.emoji-opt.sel{border-color:var(--gold);background:rgba(176,125,24,.1)}
+.color-grid{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.color-opt{width:28px;height:28px;border-radius:50%;cursor:pointer;border:3px solid transparent}
+.color-opt.sel{border-color:var(--ink)}
+
+/* HAUSHALT */
+.haushalt-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 15px;margin:0 18px 18px}
+
+/* ONBOARDING */
+#onboarding{position:absolute;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:rgba(28,26,22,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
+#onboarding.show{opacity:1;pointer-events:all}
+.ob-sheet{width:100%;background:var(--card);border-radius:28px 28px 0 0;padding:0 0 48px;overflow-y:auto;overflow-x:hidden;max-height:92%;transform:translateY(100%);transition:transform .45s cubic-bezier(.32,1.1,.45,1)}
+#onboarding.show .ob-sheet{transform:translateY(0)}
+.ob-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:14px auto 0}
+.ob-progress{height:3px;background:var(--bg2);margin-top:14px}
+.ob-progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s}
+.ob-steps-wrap{overflow:hidden;width:100%}
+.ob-steps{display:flex;width:100%;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.ob-step{min-width:100%;padding:20px 28px 8px;box-sizing:border-box}
+.ob-label{font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.ob-title{font-family:'Lora',serif;font-size:1.65rem;font-weight:600;color:var(--ink);line-height:1.25;margin-bottom:6px}
+.ob-sub{font-size:.84rem;color:var(--ink2);line-height:1.55;margin-bottom:20px}
+.ob-cards{display:flex;flex-direction:column;gap:10px;margin-bottom:4px}
+.ob-card{border:2px solid var(--border);border-radius:16px;padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:border-color .18s,background .18s;touch-action:manipulation}
+.ob-card:active{transform:scale(.97)}.ob-card.sel{border-color:var(--gold);background:rgba(176,125,24,.07)}
+.ob-card-ico{font-size:1.7rem;flex-shrink:0;width:42px;text-align:center}
+.ob-card-title{font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:2px}.ob-card-sub{font-size:.74rem;color:var(--ink2)}
+.ob-kids-row{display:flex;gap:12px;margin-bottom:4px}
+.ob-kids-box{flex:1;border:2px solid var(--border);border-radius:14px;padding:12px;text-align:center;cursor:pointer;transition:border-color .18s,background .18s;touch-action:manipulation}
+.ob-kids-box.sel{border-color:var(--gold);background:rgba(176,125,24,.07)}
+.ob-kids-num{font-family:'Lora',serif;font-size:1.8rem;font-weight:600;color:var(--ink);line-height:1}
+.ob-kids-lbl{font-size:.7rem;color:var(--ink2);margin-top:3px}
+.ob-key-inp{width:100%;padding:13px 15px;border:2px solid var(--border);border-radius:14px;font-size:.88rem;font-family:monospace;background:var(--bg);color:var(--ink);outline:none;box-sizing:border-box;transition:border-color .2s;margin-bottom:8px}
+.ob-key-inp:focus{border-color:var(--gold)}
+.ob-key-err{color:var(--red);font-size:.74rem;margin-bottom:8px;display:none}
+.ob-key-skip{text-align:center;font-size:.78rem;color:var(--ink2);cursor:pointer;margin-top:12px;text-decoration:underline}
+.ob-info{padding:12px 14px;background:var(--blue-l);border-radius:12px;font-size:.74rem;color:var(--ink2);line-height:1.5;margin-bottom:12px}
+.ob-info-gold{padding:12px 14px;background:var(--gold-l);border:1px solid rgba(176,125,24,.2);border-radius:12px;font-size:.74rem;color:var(--gold);line-height:1.5;margin-top:10px}
+.ob-name-inp{width:100%;padding:13px 15px;border:2px solid var(--border);border-radius:14px;font-size:1rem;font-family:'Lora',serif;background:var(--bg);color:var(--ink);outline:none;box-sizing:border-box;transition:border-color .2s}
+.ob-name-inp:focus{border-color:var(--gold)}
+.ob-kanton-sel{width:100%;padding:13px 15px;border:2px solid var(--border);border-radius:14px;font-size:.92rem;background:var(--bg);color:var(--ink);outline:none;box-sizing:border-box;transition:border-color .2s;appearance:auto}
+.ob-kanton-sel:focus{border-color:var(--gold)}
+.ob-dots{display:flex;gap:6px;justify-content:center;margin:16px 0 18px}
+.ob-dot{width:6px;height:6px;border-radius:3px;background:var(--border);transition:width .3s,background .3s}
+.ob-dot.active{width:22px;background:var(--gold)}
+.ob-btn{margin:0 28px;width:calc(100% - 56px);padding:15px;border-radius:16px;background:var(--gold);color:#fff;border:none;font-size:1rem;font-weight:700;cursor:pointer;transition:transform .15s,background .15s;touch-action:manipulation}
+.ob-btn:active{transform:scale(.97)}.ob-btn:disabled{background:var(--border);color:var(--ink2);cursor:default}
+.ob-skip{text-align:center;margin-top:10px;font-size:.78rem;color:var(--ink2);cursor:pointer;text-decoration:underline;padding-bottom:4px}
+.ob-splash{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 28px 8px}
+.ob-splash-logo{font-size:3rem;margin-bottom:10px;animation:obBounce .7s .2s both}
+@keyframes obBounce{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.ob-splash-title{font-family:'Lora',serif;font-size:2rem;font-weight:600;color:var(--ink);margin-bottom:8px}
+.ob-splash-sub{font-size:.88rem;color:var(--ink2);line-height:1.6;max-width:290px}
+
+/* PRINT */
+@media print{
+  body *{visibility:hidden}
+  #print-area,#print-area *{visibility:visible}
+  #print-area{position:fixed;inset:0;padding:40px;font-family:'Georgia',serif;font-size:13pt;line-height:1.7;background:#fff;color:#000}
+  #print-header{border-bottom:2px solid #000;padding-bottom:12px;margin-bottom:24px}
+  #print-header h2{margin:0 0 4px;font-size:16pt}
+  #print-header p{margin:0;font-size:10pt;color:#555}
+  #print-body{white-space:pre-wrap;font-size:12pt;line-height:1.8}
+  #print-footer{margin-top:40px;border-top:1px solid #ccc;padding-top:10px;font-size:9pt;color:#888}
+}
+
+/* SETTINGS */
+#s-settings .card{padding:14px 15px;margin-bottom:0}
+```
+
+  </style>
+</head>
+<body>
+<div class="phone">
+  <div class="sb"><span class="sb-t" id="sb-time">9:41</span><div class="sb-i"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+  <div class="screens">
+
+```
+<!-- HOME -->
+<div class="screen active" id="s-home">
+  <div class="h-head">
+    <div>
+      <div class="h-greet">Guten Tag,<br><em id="home-name"></em></div>
+      <div class="h-date" id="home-date"></div>
+    </div>
+    <div class="avatar" id="home-avatar" onclick="navTo('settings')" title="Profil &amp; Einstellungen"></div>
+  </div>
+  <div class="alert" onclick="navTo('scan')"><span style="font-size:1.4rem">🔒</span><div><div class="alert-title">Local-First aktiv</div><div class="alert-sub">Fälle und Dokumente bleiben lokal. Online nur bei bewusster KI-Nutzung.</div></div><span style="opacity:.6;color:var(--red)">›</span></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-v green" id="home-free">CHF 0</div><div class="stat-l">Frei bis Monatsende</div></div>
+    <div class="stat"><div class="stat-v red" id="home-cases">0</div><div class="stat-l">Offene Fälle</div></div>
+    <div class="stat"><div class="stat-v orange" id="home-docs">0</div><div class="stat-l">Lokale Dokumente</div></div>
+  </div>
+  <div class="section"><div class="section-title">Budget dieses Monats <span class="section-link" onclick="navTo('budget')">Details →</span></div></div>
+  <div class="mini-list" id="home-budget-strip"></div>
+  <div class="section"><div class="section-title">Nächste Fristen <span class="section-link" onclick="navTo('cases')">Alle Fälle →</span></div></div>
+  <div id="home-deadlines" style="padding:0 18px 6px"></div>
+  <div class="section"><div class="section-title">🛡️ Letzte Massnahmen <span class="section-link" onclick="navTo('cases')">Alle →</span></div></div>
+  <div id="home-massnahmen"></div>
+  <div class="section"><div class="section-title">Schnellzugriff</div></div>
+  <div class="quick">
+    <div class="quick-btn" onclick="navTo('scan')"><div class="quick-i">📷</div><div class="quick-l">Dokument scannen oder hochladen</div></div>
+    <div class="quick-btn" onclick="navTo('add')"><div class="quick-i">＋</div><div class="quick-l">Eintrag ins Budget erfassen</div></div>
+    <div class="quick-btn" onclick="navTo('scan');setTimeout(()=>fillEx('betreibung'),250)"><div class="quick-i">⚖️</div><div class="quick-l">Betreibung prüfen</div></div>
+    <div class="quick-btn" onclick="navTo('settings')"><div class="quick-i">🛡️</div><div class="quick-l">Datenschutz &amp; Einstellungen</div></div>
+  </div>
+</div>
+
+<!-- SCAN -->
+<div class="screen" id="s-scan">
+  <div class="head"><div class="title">Zeig mir<br>den <em>Brief.</em></div><div class="sub">Speichere Dokumente lokal. Online geht nur etwas, wenn du bewusst KI-Analyse auswählst.</div></div>
+  <div class="upload" id="upload-zone">
+    <input type="file" id="file-inp" accept="image/*,application/pdf" onchange="handleFile(event)">
+    <div id="upload-ph"><div class="u-icon">📄</div><div class="u-t">Brief fotografieren oder hochladen</div><div class="u-s">JPG, PNG oder PDF</div></div>
+    <img id="upload-img" alt="Vorschau" style="display:none">
+    <div id="upload-pdf" class="pdf-box" style="display:none"></div>
+    <button class="remove-file" id="remove-file" onclick="removeFile(event)">✕</button>
+  </div>
+  <div class="chips">
+    <div class="chip" onclick="fillEx('betreibung',this)">⚖️ Betreibung</div>
+    <div class="chip" onclick="fillEx('krankenkasse',this)">🏥 Krankenkasse</div>
+    <div class="chip" onclick="fillEx('mahnung',this)">⚠️ Mahnung</div>
+    <div class="chip" onclick="fillEx('steuern',this)">📊 Steuern</div>
+    <div class="chip" onclick="fillEx('miete',this)">🏠 Miete</div>
+    <div class="chip" onclick="fillEx('inkasso',this)">📬 Inkasso</div>
+  </div>
+  <textarea class="ta" id="scan-text" oninput="updateScanShare()" placeholder="Oder Text direkt eingeben, z.B. «Betreibungsamt teilt mit…»"></textarea>
+  <div class="privacy-box"><div class="privacy-title">Deine Privatsphäre</div><div class="privacy-sub">Standardmässig bleibt alles lokal. Nur bei «Mit KI analysieren» wird dieses einzelne Dokument gesendet.</div></div>
+  <div id="scan-share-bar" style="display:block;margin:0 18px 10px;background:var(--card);border:1.5px solid var(--blue);border-radius:14px;padding:12px">
+    <div style="font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin-bottom:10px">📤 Text direkt senden</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button onclick="scanShare('whatsapp')" style="background:#25D366;color:#fff;border:none;border-radius:10px;padding:11px 6px;font-size:.82rem;font-weight:700;cursor:pointer">📱 WhatsApp</button>
+      <button onclick="scanShare('email')" style="background:var(--ink2);color:#fff;border:none;border-radius:10px;padding:11px 6px;font-size:.82rem;font-weight:700;cursor:pointer">✉️ E-Mail</button>
+      <button onclick="scanShare('copy')" style="background:var(--blue);color:#fff;border:none;border-radius:10px;padding:11px;font-size:.82rem;font-weight:700;cursor:pointer;grid-column:span 2">📋 Kopieren</button>
+      <button id="scan-native-btn" onclick="scanShare('native')" style="background:#27ae60;color:#fff;border:none;border-radius:10px;padding:11px;font-size:.82rem;font-weight:700;cursor:pointer;grid-column:span 2;display:none">📤 Teilen…</button>
+    </div>
+  </div>
+  <div class="action-grid">
+    <button class="btn-s" onclick="saveDocumentLocally()">📥 Nur lokal speichern</button>
+    <button class="btn-p" onclick="runAnalysis()">🤖 Mit KI analysieren</button>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div class="screen" id="s-loading">
+  <div class="l-orb"></div>
+  <div class="l-title">Analysiere…</div>
+  <div class="steps">
+    <div class="step" id="st1"><div class="dot"></div>Dokument wird gelesen</div>
+    <div class="step" id="st2"><div class="dot"></div>Fristen werden erkannt</div>
+    <div class="step" id="st3"><div class="dot"></div>Dringlichkeit bewertet</div>
+    <div class="step" id="st4"><div class="dot"></div>Belege werden vorgeschlagen</div>
+    <div class="step" id="st5"><div class="dot"></div>Antwortbrief vorbereitet</div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="s-result">
+  <div class="res-top"><div class="back" onclick="navTo('scan')">←</div><div class="res-title" id="res-title">Analyse</div></div>
+  <div class="prio urgent" id="res-prio"><div class="prio-ico" id="res-prio-ico">🔴</div><div><div class="prio-lbl" id="res-prio-lbl">Dringend</div><div class="prio-title" id="res-prio-title">Sofort handeln</div><div class="prio-sub" id="res-prio-sub">Frist in 10 Tagen</div></div></div>
+  <div id="response-container" style="margin:0 18px 14px;background:var(--card);border:1.5px solid var(--blue);border-radius:16px;padding:14px">
+    <div style="font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin-bottom:8px">📝 Antwort verfassen &amp; senden</div>
+    <textarea id="response-text" spellcheck="true" placeholder="KI-Antwort erscheint hier — oder selbst tippen…" oninput="updateCharCount()" style="width:100%;height:130px;border:1.5px solid var(--border);border-radius:10px;padding:10px;font-family:'Lora',serif;font-size:.84rem;line-height:1.6;resize:none;background:var(--bg);box-sizing:border-box;margin-bottom:6px"></textarea>
+    <div id="response-char-count" style="font-size:.68rem;color:var(--ink2);text-align:right;margin-bottom:8px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button onclick="shareResponse('whatsapp')" style="background:#25D366;color:#fff;border:none;border-radius:10px;padding:11px 6px;font-size:.8rem;font-weight:700;cursor:pointer">📱 WhatsApp</button>
+      <button onclick="shareResponse('email')" style="background:var(--ink2);color:#fff;border:none;border-radius:10px;padding:11px 6px;font-size:.8rem;font-weight:700;cursor:pointer">✉️ E-Mail</button>
+      <button onclick="copyToClipboard()" style="background:var(--blue);color:#fff;border:none;border-radius:10px;padding:11px;font-size:.8rem;font-weight:700;cursor:pointer;grid-column:span 2">📋 Text kopieren</button>
+      <button id="btn-share-native" onclick="shareNative()" style="background:#27ae60;color:#fff;border:none;border-radius:10px;padding:11px;font-size:.8rem;font-weight:700;cursor:pointer;grid-column:span 2;display:none">📤 Teilen…</button>
+    </div>
+    <button onclick="printResponse()" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;background:var(--bg);color:var(--ink);border:1.5px solid var(--border);font-size:.8rem;font-weight:700;cursor:pointer">📄 Als PDF / Drucken</button>
+  </div>
+  <div class="panel"><div class="panel-h open" onclick="togglePanel(this)"><span>📖</span><span class="panel-t">Was ist das?</span><span class="panel-c">▾</span></div><div class="panel-b open"><div class="text" id="res-expl"></div></div></div>
+  <div class="panel"><div class="panel-h open" onclick="togglePanel(this)"><span>📅</span><span class="panel-t">Frist &amp; Deadline</span><span class="panel-c">▾</span></div><div class="panel-b open"><div class="cal"><div class="cal-box urgent" id="res-cal"><div class="cal-m" id="res-cal-m">MRZ</div><div class="cal-d" id="res-cal-d">20</div></div><div><strong id="res-due-date">20. März 2026</strong><div style="font-size:.74rem;color:var(--ink2)" id="res-due-sub">Jetzt prüfen</div></div></div><div class="text" id="res-due-text"></div></div></div>
+  <div class="panel"><div class="panel-h open" onclick="togglePanel(this)"><span>✅</span><span class="panel-t">Was jetzt tun?</span><span class="panel-c">▾</span></div><div class="panel-b open"><div class="todo-list" id="res-todos"></div></div></div>
+  <div class="panel"><div class="panel-h open" onclick="togglePanel(this)"><span>📎</span><span class="panel-t">Beleg-Check</span><span class="panel-c">▾</span></div><div class="panel-b open"><div class="proof-list" id="res-proofs"></div></div></div>
+
+  <div style="display:none" id="res-letter"></div>
+  <div class="panel"><div class="panel-h open" onclick="togglePanel(this)"><span>💰</span><span class="panel-t">Finanzwirkung</span><span class="panel-c">▾</span></div><div class="panel-b open"><div style="display:flex;align-items:flex-end;gap:7px;margin-bottom:8px"><div class="fin-n" id="res-fin-amt">CHF –</div><div class="fin-u" id="res-fin-unit"></div></div><div class="fin-d" id="res-fin-text"></div></div></div>
+  <div class="panel"><div class="panel-h open" onclick="togglePanel(this)"><span>💡</span><span class="panel-t">Wichtiger Hinweis</span><span class="panel-c">▾</span></div><div class="panel-b open"><div class="text" id="res-tip"></div></div></div>
+  <div class="m-card" id="res-impact-preview" style="display:none;margin:0 18px 12px"></div>
+  <div class="save-bar"><button class="btn-p" onclick="saveCaseFromAnalysis()" style="flex:2">📂 Als Fall speichern</button><button class="btn-s" onclick="applyBudgetSuggestion()" style="flex:1">💶 Ins Budget</button></div>
+</div>
+
+<!-- BUDGET -->
+<div class="screen" id="s-budget">
+  <div class="schutz-card" id="schutz-wall-card">
+    <div class="schutz-title">⚓ Mein Schutz-Wall · <span id="schutz-month-lbl"></span></div>
+    <div class="schutz-row"><span>📥 Einnahmen diesen Monat</span><b id="schutz-inc">CHF 0</b></div>
+    <div class="schutz-wall-bg"><div class="schutz-wall-min" id="schutz-bar-min" style="width:0%"></div><div id="schutz-bar-pfaend" style="width:0%;height:100%;position:absolute;top:0;transition:width .7s .1s;border-radius:0 999px 999px 0;background:var(--gold)"></div></div>
+    <div class="schutz-row" style="margin-top:2px"><span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:var(--green);flex-shrink:0;display:inline-block"></span>Geschütztes Minimum</span><b id="schutz-min" style="color:var(--green)">CHF 0</b></div>
+    <div class="schutz-row"><span style="display:flex;align-items:center;gap:5px"><span id="schutz-pfaend-dot" style="width:10px;height:10px;border-radius:3px;background:var(--gold);flex-shrink:0;display:inline-block"></span><span id="schutz-pfaend-lbl">Pfändbarer Betrag</span></span><b id="schutz-pfaend" style="color:var(--gold)">CHF 0</b></div>
+    <div class="schutz-alert partial" id="schutz-alert">⚪ Berechnung läuft…</div>
+    <span class="schutz-link" onclick="navTo('budget');setTimeout(()=>document.getElementById('haushalt-panel').scrollIntoView({behavior:'smooth'}),100)">Existenzminimum anpassen →</span>
+  </div>
+  <div class="head"><div class="title">Budget <em>planen</em></div><div class="sub">Alles lokal gespeichert.</div></div>
+  <div class="month-nav"><div class="mn" onclick="changeMonth(-1)">‹</div><div class="mn-label" id="budget-month">März 2026</div><div class="mn" onclick="changeMonth(1)">›</div><div class="mn-days" id="budget-days"></div></div>
+  <div class="balance"><div class="bal-lbl">Verfügbares Budget</div><div class="bal-amt pos" id="budget-balance">CHF 0</div><div class="bal-row"><div class="bal-col"><div class="bal-k">Einnahmen</div><div class="bal-v g" id="budget-inc">CHF 0</div></div><div class="bal-col"><div class="bal-k">Ausgaben</div><div class="bal-v r" id="budget-exp">CHF 0</div></div></div></div>
+  <div class="stack"><div class="stack-bar" id="stack-bar"></div><div class="stack-leg" id="stack-leg"></div></div>
+  <div class="section"><div class="section-title">Kategorien <span class="section-link" onclick="openBudgetModal()">Limits →</span> <span class="section-link" style="color:var(--gold)" onclick="openAddCatModal()">＋ Neue</span></div></div>
+  <div class="cat-list" id="budget-cats"></div>
+  <div class="section" style="margin-top:6px"><div class="section-title">Betreibungsrechtliches Existenzminimum <span class="section-link" id="haushalt-toggle" onclick="toggleHaushaltPanel()">Berechnen →</span></div></div>
+  <div id="haushalt-panel" style="display:none;padding:0 18px 18px">
+    <div class="haushalt-card">
+      <div style="font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px">Meine Situation</div>
+      <div class="field" style="padding:0;margin-bottom:10px"><div class="field-l">🏛️ Wohnkanton</div>
+        <select id="em-kanton" class="field-inp" onchange="updateKantonHint()">
+          <option value="AG">Aargau</option><option value="ZH">Zürich</option><option value="BE">Bern</option>
+          <option value="BS">Basel-Stadt</option><option value="BL">Basel-Landschaft</option>
+          <option value="LU">Luzern</option><option value="SG">St. Gallen</option><option value="SO">Solothurn</option>
+          <option value="TI">Tessin</option><option value="VD">Waadt</option><option value="GE">Genf</option>
+          <option value="VS">Wallis</option><option value="FR">Freiburg</option><option value="GR">Graubünden</option>
+          <option value="TG">Thurgau</option><option value="ZG">Zug</option><option value="SH">Schaffhausen</option>
+          <option value="SZ">Schwyz</option><option value="OW">Obwalden</option><option value="NW">Nidwalden</option>
+          <option value="UR">Uri</option><option value="GL">Glarus</option><option value="JU">Jura</option><option value="NE">Neuenburg</option>
+        </select>
+        <div id="kanton-hint" style="font-size:.7rem;color:var(--gold);margin-top:4px;line-height:1.4"></div>
+      </div>
+      <div class="field" style="padding:0;margin-bottom:10px"><div class="field-l">Lebenssituation</div>
+        <select id="user-status" class="field-inp"><option value="alleinstehend">Alleinstehend</option><option value="paar">Ehepaar / Konkubinat</option><option value="alleinerziehend">Alleinerziehend</option></select>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:10px">
+        <div class="field" style="padding:0;flex:1"><div class="field-l">Kinder bis 10 J.</div><input type="number" id="kids-young" value="0" min="0" max="10" class="field-inp" style="text-align:center"></div>
+        <div class="field" style="padding:0;flex:1"><div class="field-l">Kinder über 10 J.</div><input type="number" id="kids-old" value="0" min="0" max="10" class="field-inp" style="text-align:center"></div>
+      </div>
+      <div class="field" style="padding:0;margin-bottom:10px"><div class="field-l">Monatliche Miete inkl. Nebenkosten (CHF)</div><input type="number" id="em-miete" class="field-inp" placeholder="z.B. 1200" min="0"></div>
+      <div class="field" style="padding:0;margin-bottom:10px"><div class="field-l">Krankenkassenprämie / Monat (CHF)</div><input type="number" id="em-kk" class="field-inp" placeholder="z.B. 420" min="0"></div>
+      <div class="field" style="padding:0;margin-bottom:10px"><div class="field-l">Berufskosten / Monat (CHF, optional)</div><input type="number" id="em-berufskosten" class="field-inp" placeholder="z.B. 150" min="0"></div>
+      <div class="field" style="padding:0;margin-bottom:10px"><div class="field-l">Laufende Steuern / Monat (CHF, optional)</div><input type="number" id="em-steuern" class="field-inp" placeholder="z.B. 200" min="0"></div>
+      <div class="field" style="padding:0;margin-bottom:14px"><div class="field-l">Besondere Umstände (optional)</div><textarea id="em-notiz" class="ta" style="height:72px;margin:0;width:100%;box-sizing:border-box" placeholder="z.B. chronische Krankheit, Fahrtkosten…"></textarea></div>
+      <div style="padding:10px 12px;background:var(--blue-l);border:1px solid rgba(26,72,112,.13);border-radius:10px;font-size:.75rem;color:var(--ink2);line-height:1.55;margin-bottom:14px">🤖 <strong>Echte KI-Analyse:</strong> Deine Angaben werden an Claude gesendet. Die KI berechnet dein persönliches Existenzminimum nach SchKG Art. 93 und den Kreisschreiben.</div>
+      <button onclick="berechneExistenzminimumMitKI()" class="btn-p" style="width:100%">🧮 Existenzminimum mit KI berechnen</button>
+      <div id="minimum-result" style="display:none;margin-top:16px">
+        <div style="background:var(--gold-l);border:1px solid rgba(176,125,24,.22);border-radius:14px;padding:14px 15px;margin-bottom:10px">
+          <div style="font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:5px">Betreibungsrechtliches Existenzminimum</div>
+          <div id="minimum-total" style="font-family:'Lora',serif;font-size:1.65rem;font-weight:600;color:var(--ink);margin-bottom:10px">wird berechnet…</div>
+          <div id="minimum-breakdown" style="font-size:.78rem;color:var(--ink);line-height:1.8"></div>
+        </div>
+        <div id="minimum-warnung" style="display:none;padding:11px 13px;background:var(--red-l);border:1px solid rgba(192,57,43,.2);border-radius:10px;font-size:.78rem;color:var(--red);line-height:1.5;margin-bottom:8px">⚠️ <strong id="minimum-warnung-text"></strong></div>
+        <div id="minimum-kreisschreiben" style="display:none;padding:10px 12px;background:var(--blue-l);border:1px solid rgba(26,72,112,.12);border-radius:10px;font-size:.74rem;color:var(--ink2);line-height:1.5;margin-bottom:8px"></div>
+        <div id="minimum-schritte" style="display:none;padding:10px 12px;background:var(--card);border:1px solid var(--border);border-radius:10px;font-size:.74rem;color:var(--ink2);line-height:1.55"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD -->
+<div class="screen" id="s-add">
+  <div class="head"><div class="title">Eintrag <em>erfassen</em></div><div class="sub">Manuelle Einträge bleiben nur lokal auf deinem Gerät.</div></div>
+  <div class="toggle"><button class="tt active out" id="tt-out" onclick="setType('out')">− Ausgabe</button><button class="tt in" id="tt-in" onclick="setType('in')">+ Einnahme</button></div>
+  <div class="amount"><div class="amount-cur">CHF</div><input class="amount-inp" id="add-amount" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01"></div>
+  <div class="field"><div class="field-l">Kategorie</div></div>
+  <div class="cat-grid" id="cat-grid"></div>
+  <div class="field"><div class="field-l">Bezeichnung</div><input class="field-inp" id="add-label" type="text" placeholder="z.B. Migros Einkauf"></div>
+  <div class="field"><div class="field-l">Datum</div><input class="field-inp" id="add-date" type="date"></div>
+  <div class="recur" onclick="toggleRecurring()"><div class="recur-l"><div style="font-size:1.1rem">🔁</div><div><div style="font-size:.86rem;font-weight:600">Wiederkehrend</div><div style="font-size:.7rem;color:var(--ink2)">Jeden Monat automatisch</div></div></div><div class="switch" id="rec-switch"></div></div>
+  <div class="section" style="padding-bottom:6px"><button class="btn-p" onclick="saveBudgetEntry()">Eintrag speichern</button></div>
+</div>
+
+<!-- CASES -->
+<div class="screen" id="s-cases">
+  <div class="head"><div class="title">Fälle <em>&amp; Archiv</em></div><div class="sub" id="cases-sub">Gespeicherte Fälle und lokale Dokumente</div></div>
+  <div id="cases-list"></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="screen" id="s-settings">
+  <div class="head"><div class="title">Datenschutz <em>&amp; Profil</em></div><div class="sub">Local-first: Alles bleibt lokal, bis du bewusst KI-Nutzung auswählst.</div></div>
+  <div class="section"><div class="card">
+    <div style="font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px">Profil</div>
+    <div class="field" style="padding:0;margin-bottom:10px"><div class="field-l">Name</div><input class="field-inp" id="pf-name"></div>
+    <div class="field" style="padding:0;margin-bottom:10px"><div class="field-l">Adresse</div><input class="field-inp" id="pf-address"></div>
+    <div class="field" style="padding:0;margin-bottom:10px"><div class="field-l">Telefon</div><input class="field-inp" id="pf-phone"></div>
+    <div class="field" style="padding:0;margin-bottom:10px"><div class="field-l">E-Mail</div><input class="field-inp" id="pf-email"></div>
+    <div style="height:1px;background:var(--border);margin:10px 0"></div>
+    <div style="font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px">Wohnsituation</div>
+    <div class="field" style="padding:0;margin-bottom:10px">
+      <div class="field-l">🏔 Wohnkanton</div>
+      <select class="field-inp" id="pf-kanton">
+        <option value="AG">Aargau</option><option value="ZH">Zürich</option><option value="BE">Bern</option>
+        <option value="BS">Basel-Stadt</option><option value="BL">Basel-Landschaft</option>
+        <option value="LU">Luzern</option><option value="SG">St. Gallen</option><option value="SO">Solothurn</option>
+        <option value="TI">Tessin</option><option value="VD">Waadt</option><option value="GE">Genf</option>
+        <option value="VS">Wallis</option><option value="FR">Freiburg</option><option value="GR">Graubünden</option>
+        <option value="TG">Thurgau</option><option value="ZG">Zug</option><option value="SH">Schaffhausen</option>
+        <option value="SZ">Schwyz</option><option value="OW">Obwalden</option><option value="NW">Nidwalden</option>
+        <option value="UR">Uri</option><option value="GL">Glarus</option><option value="JU">Jura</option><option value="NE">Neuenburg</option>
+      </select>
+    </div>
+    <div class="field" style="padding:0;margin-bottom:0">
+      <div class="field-l">👤 Lebenssituation</div>
+      <select class="field-inp" id="pf-status">
+        <option value="alleinstehend">Alleinstehend</option>
+        <option value="paar">Ehepaar / Konkubinat</option>
+        <option value="alleinerziehend">Alleinerziehend</option>
+      </select>
+    </div>
+  </div></div>
+  <div class="section"><div class="card">
+    <div style="font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px">Privatsphäre</div>
+    <div class="kv"><div class="kv-k">🌙 Dark Mode</div><div class="kv-v"><select id="st-theme" onchange="setTheme(this.value)" style="font-size:.8rem;padding:4px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink)"><option value="auto">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div></div>
+    <div class="kv"><div class="kv-k">Online-Bestätigung vor KI</div><div class="kv-v"><label><input type="checkbox" id="st-confirm" checked> aktiv</label></div></div>
+    <div class="kv"><div class="kv-k">Anthropic API-Key</div><div class="kv-v" id="settings-apikey-status">nicht gesetzt</div></div>
+    <div class="kv" style="cursor:pointer" onclick="changeApiKey()"><div class="kv-k">API-Key ändern</div><div class="kv-v" style="color:var(--gold)">→</div></div>
+    <div class="kv"><div class="kv-k">Speicherung</div><div class="kv-v">nur lokal auf diesem Gerät</div></div>
+  </div></div>
+  <div class="section"><div class="card">
+    <div style="font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px">Daten</div>
+    <div class="m-row"><button class="btn-s" style="flex:1" onclick="exportBackup()">⬇️ Exportieren</button><button class="btn-s" style="flex:1" onclick="document.getElementById('backup-modal').classList.add('open')">⬆️ Importieren</button></div>
+    <div class="m-row"><button class="btn-p" style="flex:1" onclick="saveProfile()">Profil speichern</button></div>
+    <div class="m-row"><button class="btn-s" style="flex:1" onclick="resetAllData()">🗑️ Alle lokalen Daten löschen</button></div>
+  </div></div>
+
+  <div class="section"><div class="card" id="notif-card">
+    <div style="font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px">🔔 Benachrichtigungen</div>
+    <div style="font-size:.82rem;color:var(--ink2);line-height:1.5;margin-bottom:12px">Erhalte Erinnerungen bei Fristen — 7 Tage, 3 Tage, 1 Tag und am Fristtag selbst.</div>
+    <div id="notif-status" style="padding:10px 12px;border-radius:10px;font-size:.78rem;margin-bottom:12px;background:var(--bg2);color:var(--ink2)">Status wird geladen…</div>
+    <button class="btn-p" id="notif-btn" onclick="requestNotifications()">🔔 Benachrichtigungen aktivieren</button>
+    <button class="btn-s" id="notif-test" onclick="testNotification()" style="width:100%;margin-top:8px;display:none">🧪 Test-Benachrichtigung senden</button>
+  </div></div>
+
+</div>
+```
+
+  </div><!-- /screens -->
+
+  <!-- NAV -->
+
+  <div class="nav">
+    <button class="nt active" id="nt-home" onclick="navTo('home')"><span class="nt-i">🏠</span><span class="nt-l">Start</span></button>
+    <button class="nt" id="nt-scan" onclick="navTo('scan')"><span class="nt-i">📷</span><span class="nt-l">Analysieren</span></button>
+    <button class="nt" id="nt-add" onclick="navTo('add')"><span class="nt-i" style="font-size:1.55rem">＋</span><span class="nt-l">Erfassen</span></button>
+    <button class="nt" id="nt-budget" onclick="navTo('budget')"><span class="nt-i">💶</span><span class="nt-l">Budget</span></button>
+    <button class="nt" id="nt-cases" onclick="navTo('cases')"><span class="nt-i">📂</span><span class="nt-l">Fälle</span><span class="nt-dot" id="case-dot" style="display:none"></span></button>
+  </div>
+
+  <!-- MODALS -->
+
+  <div class="modal" id="backup-modal">
+    <div class="sheet"><div class="handle"></div>
+      <div class="m-title">💾 Backup-Daten</div>
+      <div class="m-sub">Kopiere den Text unten und speichere ihn. Zum Importieren: Text einfügen und «Importieren» drücken.</div>
+      <textarea id="backup-text" style="width:100%;height:140px;font-size:.7rem;font-family:monospace;border:1px solid var(--border);border-radius:10px;padding:10px;resize:none;outline:none;background:var(--bg);color:var(--ink)" placeholder="Backup-JSON hier einfügen…"></textarea>
+      <div class="m-row"><button class="btn-s" style="flex:1" onclick="copyBackupText()">📋 Kopieren</button><button class="btn-p" style="flex:1" onclick="importFromModal()">⬆️ Importieren</button></div>
+      <div class="m-row"><button class="btn-s" style="flex:1" onclick="document.getElementById('backup-modal').classList.remove('open')">Schliessen</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="entry-modal" onclick="closeEntryModal(event)">
+    <div class="sheet"><div class="handle"></div>
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:4px"><span id="entry-modal-ico" style="font-size:1.4rem">📦</span><span class="m-title" style="margin-bottom:0" id="entry-modal-title">Einträge</span></div>
+      <div class="modal-budget-sum" id="entry-modal-sum"></div>
+      <div class="card" id="entry-modal-list"></div>
+      <div class="m-row" style="margin-top:14px"><button class="btn-s" style="flex:1" onclick="document.getElementById('entry-modal').classList.remove('open')">Schliessen</button><button class="btn-p" style="flex:1" id="entry-modal-add">＋ Eintrag hinzufügen</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="edit-entry-modal">
+    <div class="sheet"><div class="handle"></div>
+      <div class="m-title">✏️ Eintrag bearbeiten</div>
+      <div class="toggle" style="margin:0 0 14px"><button class="tt out" id="edit-tt-out" onclick="editSetType('out')">− Ausgabe</button><button class="tt in" id="edit-tt-in" onclick="editSetType('in')">+ Einnahme</button></div>
+      <div class="amount" style="margin:0 0 14px"><div class="amount-cur">CHF</div><input class="amount-inp" id="edit-amount" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01"></div>
+      <div class="field" style="padding:0;margin-bottom:11px"><div class="field-l">Bezeichnung</div><input class="field-inp" id="edit-label" type="text" placeholder="z.B. Migros Einkauf"></div>
+      <div class="field" style="padding:0;margin-bottom:11px"><div class="field-l">Datum</div><input class="field-inp" id="edit-date" type="date"></div>
+      <div class="field" style="padding:0;margin-bottom:11px"><div class="field-l">Kategorie</div><div class="cat-grid" id="edit-cat-grid" style="padding:0;margin-top:6px"></div></div>
+      <div class="recur" onclick="editToggleRecurring()" style="margin:0 0 14px;cursor:pointer"><div class="recur-l"><div style="font-size:1.1rem">🔁</div><div><div style="font-size:.86rem;font-weight:600">Wiederkehrend</div><div style="font-size:.7rem;color:var(--ink2)">Jeden Monat automatisch</div></div></div><div class="switch" id="edit-rec-switch"></div></div>
+      <div class="m-row"><button class="btn-s" style="flex:1;background:var(--red-l);color:var(--red);border-color:rgba(192,57,43,.3)" onclick="deleteCurrentEditEntry()">🗑️ Löschen</button><button class="btn-p" style="flex:2" onclick="saveEditEntry()">Speichern</button></div>
+      <div class="m-row"><button class="btn-s" style="flex:1" onclick="document.getElementById('edit-entry-modal').classList.remove('open')">Abbrechen</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="delete-modal">
+    <div class="sheet"><div class="handle"></div>
+      <div class="m-title">🗑️ Alle Daten löschen?</div>
+      <div class="m-sub">Alle lokalen Daten werden unwiderruflich gelöscht: Fälle, Dokumente, Budget, Profil und Belege.</div>
+      <div class="m-card" style="background:var(--red-l);border:1px solid rgba(192,57,43,.2)">
+        <div class="kv" style="border:none;padding:6px 0"><div class="kv-k" style="color:var(--red)">Fälle &amp; Analysen</div><div class="kv-v" id="del-cases-count">0</div></div>
+        <div class="kv" style="border:none;padding:6px 0"><div class="kv-k" style="color:var(--red)">Budgeteinträge</div><div class="kv-v" id="del-budget-count">0</div></div>
+        <div class="kv" style="border:none;padding:6px 0"><div class="kv-k" style="color:var(--red)">Dokumente</div><div class="kv-v" id="del-docs-count">0</div></div>
+      </div>
+      <div class="m-row"><button class="btn-s" style="flex:1" onclick="document.getElementById('delete-modal').classList.remove('open')">Abbrechen</button><button class="btn-p" style="flex:1;background:var(--red);border-color:var(--red)" onclick="confirmDeleteAll()">Ja, alles löschen</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="budget-modal" onclick="closeBudgetModal(event)"><div class="sheet"><div class="handle"></div><div class="m-title">💰 Budget-Limits festlegen</div><div id="budget-edit"></div><div class="m-row"><button class="btn-p" onclick="saveBudgetLimits()">Speichern</button></div></div></div>
+  <div class="modal" id="confirm-modal"><div class="sheet"><div class="handle"></div><div class="m-title">🔐 Online-KI verwenden?</div><div class="m-sub" id="confirm-text">Nur dieses Dokument wird zur Analyse gesendet.</div><div class="m-row"><button class="btn-p" id="confirm-yes">Ja, senden</button><button class="btn-s" id="confirm-no">Abbrechen</button></div></div></div>
+  <div class="modal" id="case-modal" onclick="closeCaseModal(event)"><div class="sheet" id="case-sheet"></div></div>
+
+  <div class="modal" id="apikey-modal">
+    <div class="sheet"><div class="handle"></div>
+      <div class="m-title">🔑 Anthropic API-Key</div>
+      <div class="m-sub">Für die echte KI-Analyse kannst du hier deinen Anthropic API-Key lokal speichern. Ohne Key läuft die App im Demo-Modus.</div>
+      <input id="apikey-inp" type="password" class="field-inp" placeholder="sk-ant-…" style="font-family:monospace;font-size:.8rem;margin-bottom:8px">
+      <div id="apikey-err" style="display:none;color:var(--red);font-size:.76rem;margin-bottom:8px">⚠️ Der Key muss mit „sk-ant-" beginnen.</div>
+      <div class="m-card">
+        <div class="kv"><div class="kv-k">Speicherung</div><div class="kv-v">nur lokal auf diesem Gerät</div></div>
+        <div class="kv" style="border:none"><div class="kv-k">Ohne Key</div><div class="kv-v">Demo-Modus</div></div>
+      </div>
+      <div class="m-row"><button class="btn-p" id="apikey-save" style="flex:2">Speichern</button><button class="btn-s" id="apikey-cancel" style="flex:1">Abbrechen</button></div>
+    </div>
+  </div>
+
+  <!-- ADD CAT MODAL -->
+
+  <div class="modal" id="addcat-modal" onclick="closeAddCatModal(event)">
+    <div class="sheet"><div class="handle"></div>
+      <div class="m-title">✨ Neue Kategorie</div>
+      <div class="field-l" style="padding:0;margin-bottom:5px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)">Name</div>
+      <input id="newcat-name" class="field-inp" type="text" placeholder="z.B. Katze, Hobby…" maxlength="20" style="margin-bottom:14px" />
+      <div class="field-l" style="padding:0;margin-bottom:5px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)">Emoji</div>
+      <div class="emoji-grid" id="newcat-emojis"></div>
+      <div class="field-l" style="padding:0;margin-bottom:5px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)">Farbe</div>
+      <div class="color-grid" id="newcat-colors"></div>
+      <button class="btn-p" style="width:100%;margin-top:4px" onclick="saveNewCat()">Kategorie hinzufügen</button>
+      <div style="text-align:center;margin-top:10px;font-size:.78rem;color:var(--ink2);cursor:pointer" onclick="closeAddCatModal({target:document.getElementById('addcat-modal')})">Abbrechen</div>
+    </div>
+  </div>
+
+  <!-- ONBOARDING -->
+
+  <div id="onboarding" role="dialog" aria-modal="true">
+    <div class="ob-sheet">
+      <div class="ob-handle"></div>
+      <div class="ob-progress"><div class="ob-progress-fill" id="ob-prog" style="width:0%"></div></div>
+      <div class="ob-steps-wrap"><div class="ob-steps" id="ob-steps">
+
+```
+    <!-- STEP 0: Splash -->
+    <div class="ob-step">
+      <div class="ob-splash">
+        <div class="ob-splash-logo">⚓</div>
+        <div class="ob-splash-title">KlarBrief Aargau</div>
+        <div class="ob-splash-sub">Dein persönlicher Schutz-Wall für Behördenbriefe, Betreibungen und Finanzen. Alles bleibt lokal auf deinem Gerät.</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: Kanton -->
+    <div class="ob-step">
+      <div class="ob-label">Schritt 1 von 4</div>
+      <div class="ob-title">Wo wohnst du?</div>
+      <div class="ob-sub">Jeder Kanton hat eigene Richtlinien — dein Schutz-Wall wird automatisch angepasst.</div>
+      <select class="ob-kanton-sel" id="ob-kanton">
+        <option value="AG">🏔 Aargau</option><option value="ZH">🏙 Zürich</option><option value="BE">🐻 Bern</option>
+        <option value="BS">🏛 Basel-Stadt</option><option value="BL">🌿 Basel-Landschaft</option>
+        <option value="LU">🦁 Luzern</option><option value="SG">🪡 St. Gallen</option><option value="SO">⭐ Solothurn</option>
+        <option value="TI">☀️ Tessin</option><option value="VD">🍇 Waadt</option><option value="GE">🕊 Genf</option>
+        <option value="VS">🏔 Wallis</option><option value="FR">🐦 Freiburg</option><option value="GR">🦅 Graubünden</option>
+        <option value="TG">🍎 Thurgau</option><option value="ZG">⚙️ Zug</option><option value="SH">🏰 Schaffhausen</option>
+        <option value="SZ">🐂 Schwyz</option><option value="OW">🔑 Obwalden</option><option value="NW">🔑 Nidwalden</option>
+        <option value="UR">🐂 Uri</option><option value="GL">🏔 Glarus</option><option value="JU">🌲 Jura</option><option value="NE">⌚ Neuenburg</option>
+      </select>
+    </div>
+
+    <!-- STEP 2: Lebenssituation -->
+    <div class="ob-step">
+      <div class="ob-label">Schritt 2 von 4</div>
+      <div class="ob-title">Wie lebst du?</div>
+      <div class="ob-sub">Das bestimmt deinen gesetzlichen Grundbedarf nach SchKG Art. 93.</div>
+      <div class="ob-cards">
+        <div class="ob-card sel" id="ob-c-allein" onclick="obSelectStatus('alleinstehend')"><div class="ob-card-ico">🧍</div><div><div class="ob-card-title">Allein</div><div class="ob-card-sub">Grundbedarf CHF 1'200.– / Monat</div></div></div>
+        <div class="ob-card" id="ob-c-paar" onclick="obSelectStatus('paar')"><div class="ob-card-ico">👫</div><div><div class="ob-card-title">Paar / Konkubinat</div><div class="ob-card-sub">Grundbedarf CHF 1'700.– / Monat</div></div></div>
+        <div class="ob-card" id="ob-c-allein-erz" onclick="obSelectStatus('alleinerziehend')"><div class="ob-card-ico">👩‍👧</div><div><div class="ob-card-title">Alleinerziehend</div><div class="ob-card-sub">Grundbedarf CHF 1'350.– / Monat</div></div></div>
+      </div>
+    </div>
+
+    <!-- STEP 3: API-Key -->
+    <div class="ob-step">
+      <div class="ob-label">Schritt 3 von 4</div>
+      <div class="ob-title">KI-Analyse aktivieren</div>
+      <div class="ob-sub">Für echte Brieferkennung brauchst du einen Anthropic API-Key. Kann auch später in den Einstellungen gesetzt werden.</div>
+      <input class="ob-key-inp" id="ob-apikey-inp" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
+      <div class="ob-key-err" id="ob-apikey-err">⚠️ Der Key muss mit „sk-ant-" beginnen.</div>
+      <div class="ob-info">🔑 Key wird <strong>nur lokal</strong> gespeichert, nie weitergegeben.<br>Erhältlich auf: <strong>console.anthropic.com</strong></div>
+      <div class="ob-info-gold">💡 Ohne Key: Basis-Demo-Analyse. Mit Key: echte Claude KI-Analyse nach SchKG Art. 93.</div>
+      <div class="ob-key-skip" onclick="obNext()">Ohne API-Key fortfahren →</div>
+    </div>
+
+    <!-- STEP 4: Name -->
+    <div class="ob-step">
+      <div class="ob-label">Schritt 4 von 4</div>
+      <div class="ob-title">Wie heisst du?</div>
+      <div class="ob-sub">Dein Name erscheint in generierten Antwortbriefen — bleibt lokal auf deinem Gerät.</div>
+      <input class="ob-name-inp" id="ob-name" type="text" placeholder="Vorname Nachname" autocomplete="name" />
+      <div class="ob-info" style="margin-top:14px">🔒 <strong>100% lokal.</strong> Kein Konto, keine Cloud, keine Weitergabe.</div>
+    </div>
+
+  </div></div>
+  <div class="ob-dots">
+    <div class="ob-dot" id="ob-dot-0"></div>
+    <div class="ob-dot" id="ob-dot-1"></div>
+    <div class="ob-dot" id="ob-dot-2"></div>
+    <div class="ob-dot" id="ob-dot-3"></div>
+    <div class="ob-dot" id="ob-dot-4"></div>
+  </div>
+  <button class="ob-btn" id="ob-btn" onclick="obNext()">Los geht's →</button>
+  <div class="ob-skip" onclick="obSkip()">Überspringen</div>
+</div>
+```
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- PRINT AREA -->
+
+  <div id="print-area" style="display:none">
+    <div id="print-header"><h2>⚓ KlarBrief Aargau</h2><p id="print-meta"></p></div>
+    <div id="print-body"></div>
+    <div id="print-footer">Erstellt mit KlarBrief Aargau · Nur lokal gespeichert · Kein Rechtsanspruch</div>
+  </div>
+
+  <input type="file" id="backup-import" accept="application/json" style="display:none">
+</div>
+<script>
+// =================== STORAGE ===================
+const STORAGE_KEYS={profile:'kb_profile_v3',settings:'kb_settings_v3',cases:'kb_cases_v3',documents:'kb_documents_v3',proofs:'kb_proofs_v3',budget:'kb_budget_v3',budgetEntries:'kb_budget_entries_v3'};
+const CATS=[
+  {id:'Wohnen',icon:'🏠',color:'#1A4870',bg:'#E8F0FA'},{id:'Lebensmittel',icon:'🛒',color:'#2A6B48',bg:'#E8F5EE'},
+  {id:'Gesundheit',icon:'🏥',color:'#C0392B',bg:'#FDECEA'},{id:'Transport',icon:'🚌',color:'#B07D18',bg:'#FDF4DC'},
+  {id:'Freizeit',icon:'🎭',color:'#5A3A8A',bg:'#F2EEF9'},{id:'Restaurant',icon:'🍽️',color:'#B86018',bg:'#FEF0E4'},
+  {id:'Kleidung',icon:'👗',color:'#1A7070',bg:'#E4F4F4'},{id:'Sparen',icon:'🐷',color:'#2A6B48',bg:'#E8F5EE'},
+  {id:'Schulden',icon:'⚖️',color:'#C0392B',bg:'#FDECEA'},{id:'Sonstiges',icon:'📦',color:'#6B6050',bg:'#F0ECE4'},
+  {id:'Lohn',icon:'💼',color:'#1A4870',bg:'#E8F0FA'},{id:'Soziales',icon:'🏛️',color:'#1A7070',bg:'#E4F4F4'}
+];
+const CM={};CATS.forEach(c=>CM[c.id]=c);
+const DEFAULT_BUDGETS={Wohnen:0,Lebensmittel:0,Gesundheit:0,Transport:0,Freizeit:0,Restaurant:0,Kleidung:0,Sparen:0,Schulden:0,Sonstiges:0,Lohn:0,Soziales:0};
+
+function loadJSON(k,f){try{const r=localStorage.getItem(k);return r?JSON.parse(r):f}catch{return f}}
+function saveJSON(k,v){localStorage.setItem(k,JSON.stringify(v))}
+
+let profile=loadJSON(STORAGE_KEYS.profile,{name:’’,address:’’,phone:’’,email:’’});
+let settings=loadJSON(STORAGE_KEYS.settings,{confirmOnline:true});
+let cases=loadJSON(STORAGE_KEYS.cases,[])||[];
+let documents=loadJSON(STORAGE_KEYS.documents,[])||[];
+let proofs=loadJSON(STORAGE_KEYS.proofs,[])||[];
+let _savedBudgets=loadJSON(STORAGE_KEYS.budget,null);
+let budgets=Object.assign(JSON.parse(JSON.stringify(DEFAULT_BUDGETS)),_savedBudgets||{});
+let budgetEntries=loadJSON(STORAGE_KEYS.budgetEntries,[])||[];
+
+let currentScreen=‘home’,selType=‘out’,selCat=‘Lebensmittel’,recurring=false,currentMonth={year:new Date().getFullYear(),month:new Date().getMonth()+1};
+let uploadedImage=null,uploadedPdfName=null,uploadedPdfText=’’,uploadedFileName=’’;
+let lastResult=null,lastDocumentId=null;
+let nextBudgetId=(budgetEntries.reduce((m,x)=>Math.max(m,x.id||0),0)||0)+1;
+const MDE=[‘Januar’,‘Februar’,‘März’,‘April’,‘Mai’,‘Juni’,‘Juli’,‘August’,‘September’,‘Oktober’,‘November’,‘Dezember’];
+const MSH=[‘Jan’,‘Feb’,‘Mär’,‘Apr’,‘Mai’,‘Jun’,‘Jul’,‘Aug’,‘Sep’,‘Okt’,‘Nov’,‘Dez’];
+
+const EX={
+betreibung:`Betreibungsamt Zürich, 5. März 2026\nAktenzeichen: B-2026-04821\n\nZahlungsbefehl\n\nSehr geehrte BM,\n\nauf Begehren der Credita Inkasso AG wird gegen Sie eine Betreibung über CHF 1'240.– zuzüglich Zinsen 5% und Betreibungskosten CHF 65.– eingeleitet.\n\nSie werden aufgefordert, innert 20 Tagen den Betrag zu bezahlen oder innert 10 Tagen Rechtsvorschlag zu erheben.`,
+krankenkasse:`CSS Versicherung AG, 3. März 2026\n\nMahnung – Prämienrückstand\n\nJanuar 2026: CHF 398.–\nFebruar 2026: CHF 398.–\nMärz 2026: CHF 398.–\nTotal: CHF 1'194.–\n\nZahlung bis 20. März 2026. Bei Nichtbezahlung leiten wir eine Betreibung ein.`,
+mahnung:`Muster GmbH, 2. Mahnung\n\nRechnung Nr. 2025-8821 vom 15.12.2025 über CHF 340.– ist trotz 1. Mahnung unbezahlt.\n\nBitte bezahlen Sie CHF 360.– bis 15. März 2026.`,
+steuern:`Kantonales Steueramt Aargau\n\nSteuererklärung 2025 – letzte Erinnerung\n\nSie haben die Steuererklärung 2025 noch nicht eingereicht. Letzte Frist: 31. März 2026.`,
+miete:`Verwaltung Müller & Partner AG\nNebenkosten-Abrechnung 2025\n\nHeizkostenanteil: CHF 820.–\nKaltwasser: CHF 180.–\nTotal: CHF 1'095.–\nNachzahlung: CHF 115.– bis 30. April 2026.`,
+inkasso:`Intrum AG – Letzte Mahnung\n\nForderung Sunrise Communications CHF 289.50.\n\nZahlung bis 18. März 2026. Danach Gerichtsverfahren.`
+};
+
+function escapeHtml(s){return String(s).replace(/&/g,’&’).replace(/</g,’<’).replace(/>/g,’>’).replace(/”/g,’"’).replace(/’/g,’'’)}
+function toast(msg){const t=document.getElementById(‘toast’);t.textContent=msg;t.classList.add(‘show’);setTimeout(()=>t.classList.remove(‘show’),2400)}
+function tick(){const n=new Date();document.getElementById(‘sb-time’).textContent=n.getHours()+’:’+String(n.getMinutes()).padStart(2,‘0’);const opts={weekday:‘long’,day:‘numeric’,month:‘long’,year:‘numeric’};document.getElementById(‘home-date’).textContent=n.toLocaleDateString(‘de-CH’,opts)}
+
+function navTo(name){
+if(name===currentScreen)return;
+const prev=currentScreen;
+const p=document.getElementById(‘s-’+prev);
+const n=document.getElementById(‘s-’+name);
+if(p){p.classList.remove(‘active’);p.classList.add(‘prev’);setTimeout(()=>p.classList.remove(‘prev’),320)}
+if(n)n.classList.add(‘active’);
+currentScreen=name;
+document.querySelectorAll(’.nt’).forEach(x=>x.classList.remove(‘active’));
+const tab=document.getElementById(‘nt-’+name);
+if(tab)tab.classList.add(‘active’);
+if(name===‘home’)renderHome();
+if(name===‘budget’)renderBudget();
+if(name===‘add’)renderAdd();
+if(name===‘cases’)renderCases();
+if(name===‘settings’){renderSettings();updateNotifStatus();}
+}
+
+function getMonthEntries(){return budgetEntries.filter(e=>{const d=new Date(e.date);return d.getFullYear()===currentMonth.year&&d.getMonth()+1===currentMonth.month})}
+function fmt(n){return ‘CHF ‘+(n>=1000?n.toLocaleString(‘de-CH’,{maximumFractionDigits:0}):Number(n||0).toFixed(0))}
+function parseMoney(text){const m=String(text||’’).match(/CHF\s*([0-9’.,]+)/i);if(!m)return null;const num=parseFloat(m[1].replace(/’/g,’’).replace(/,/g,’.’));return Number.isFinite(num)?num:null}
+function inferCategory(result){const t=String(result?.typ||’’).toLowerCase();if(t.includes(‘krankenkasse’))return ‘Gesundheit’;if(t.includes(‘betreibung’)||t.includes(‘inkasso’)||t.includes(‘mahnung’))return ‘Schulden’;if(t.includes(‘miete’)||t.includes(‘nebenkosten’))return ‘Wohnen’;return ‘Sonstiges’}
+function inferProofs(result){const t=String(result?.typ||’’).toLowerCase();if(Array.isArray(result?.proofs)&&result.proofs.length)return result.proofs;if(t.includes(‘betreibung’))return[{title:‘Zahlungsbefehl / Originalschreiben’,reason:‘Forderung und Frist müssen sichtbar sein.’},{title:‘Vertrag oder Rechnung’,reason:‘Zur Prüfung, ob die Forderung stimmt.’}];if(t.includes(‘krankenkasse’))return[{title:‘Aktuelle Prämienrechnung’,reason:‘Betrag und offene Monate klären.’},{title:‘Zahlungsnachweise’,reason:‘Falls bereits Teilzahlungen gemacht wurden.’}];return[{title:‘Originaldokument’,reason:‘Das Ausgangsschreiben lokal ablegen.’},{title:‘Relevante Belege’,reason:‘Alles sammeln, was Betrag oder Frist erklärt.’}]}
+function inferDeadlineIso(label){const map={januar:1,februar:2,märz:3,maerz:3,april:4,mai:5,juni:6,juli:7,august:8,september:9,oktober:10,november:11,dezember:12};const m=String(label||’’).match(/(\d{1,2}).\s*([A-Za-zäöüÄÖÜ]+)\s*(\d{4})/);if(!m)return null;const mo=map[m[2].toLowerCase()];if(!mo)return null;return `${m[3]}-${String(mo).padStart(2,'0')}-${String(parseInt(m[1],10)).padStart(2,'0')}`}
+
+// =================== SCAN HELPERS ===================
+function fillEx(type, chipEl){
+const ta=document.getElementById(‘scan-text’);
+if(ta)ta.value=EX[type]||’’;
+// highlight chip
+document.querySelectorAll(’.chip’).forEach(c=>c.classList.remove(‘sel’));
+if(chipEl)chipEl.classList.add(‘sel’);
+}
+
+function handleFile(event){
+const file=event.target.files[0];
+if(!file)return;
+const zone=document.getElementById(‘upload-zone’);
+const ph=document.getElementById(‘upload-ph’);
+const img=document.getElementById(‘upload-img’);
+const pdf=document.getElementById(‘upload-pdf’);
+const rmBtn=document.getElementById(‘remove-file’);
+uploadedImage=null;uploadedPdfName=null;uploadedPdfText=’’;uploadedFileName=file.name;
+if(file.type===‘application/pdf’){
+if(ph)ph.style.display=‘none’;
+if(img)img.style.display=‘none’;
+if(pdf){pdf.style.display=‘flex’;pdf.innerHTML=’<div style="font-size:2rem">📄</div><div class="pdf-name">’+escapeHtml(file.name)+’</div>’;}
+if(zone)zone.classList.add(‘has-file’);
+if(rmBtn)rmBtn.style.display=‘flex’;
+uploadedPdfName=file.name;
+// Try to extract text via FileReader
+const reader=new FileReader();
+reader.onload=function(e){uploadedPdfText=e.target.result||’’;};
+reader.readAsText(file);
+} else {
+// Image
+const reader=new FileReader();
+reader.onload=function(e){
+uploadedImage=e.target.result;
+if(img){img.src=uploadedImage;img.style.display=‘block’;}
+if(ph)ph.style.display=‘none’;
+if(pdf)pdf.style.display=‘none’;
+if(zone)zone.classList.add(‘has-file’);
+if(rmBtn)rmBtn.style.display=‘flex’;
+};
+reader.readAsDataURL(file);
+}
+}
+
+function removeFile(e){
+if(e&&e.stopPropagation)e.stopPropagation();
+const zone=document.getElementById(‘upload-zone’);
+const ph=document.getElementById(‘upload-ph’);
+const img=document.getElementById(‘upload-img’);
+const pdf=document.getElementById(‘upload-pdf’);
+const rmBtn=document.getElementById(‘remove-file’);
+const inp=document.getElementById(‘file-inp’);
+uploadedImage=null;uploadedPdfName=null;uploadedPdfText=’’;uploadedFileName=’’;
+if(zone)zone.classList.remove(‘has-file’);
+if(ph)ph.style.display=‘block’;
+if(img){img.style.display=‘none’;img.src=’’;}
+if(pdf)pdf.style.display=‘none’;
+if(rmBtn)rmBtn.style.display=‘none’;
+if(inp)inp.value=’’;
+}
+
+function runAnalysis(){
+const text=document.getElementById(‘scan-text’)?.value.trim()||’’;
+if(!text&&!uploadedImage&&!uploadedPdfName){toast(‘Bitte Text eingeben oder Dokument hochladen’);return;}
+doAnalysis();
+}
+
+async function doAnalysis(){
+navTo(‘loading’);
+const steps=[‘st1’,‘st2’,‘st3’,‘st4’,‘st5’];
+let si=0;
+const iv=setInterval(()=>{
+if(si>0){const prev=document.getElementById(steps[si-1]);if(prev){prev.classList.remove(‘going’);prev.classList.add(‘done’);}}
+if(si<steps.length){const cur=document.getElementById(steps[si]);if(cur)cur.classList.add(‘going’);}
+si++;if(si>steps.length)clearInterval(iv);
+},600);
+const text=document.getElementById(‘scan-text’)?.value.trim()||’’;
+// Extract base64 from uploadedImage
+let imageB64=null;
+if(uploadedImage&&uploadedImage.includes(‘base64,’)){imageB64=uploadedImage.split(‘base64,’)[1];}
+const payload={text,imageB64,pdfName:uploadedPdfName,pdfText:uploadedPdfText};
+try{
+const result=await analyzeDocument(payload);
+clearInterval(iv);
+navTo(‘result’);
+handleApiResponse(result);
+}catch(err){
+clearInterval(iv);
+console.error(err);
+toast(‘Fehler bei der Analyse’);
+navTo(‘scan’);
+}
+}
+
+function togglePanel(header){
+const isOpen=header.classList.contains(‘open’);
+const body=header.nextElementSibling;
+if(isOpen){
+header.classList.remove(‘open’);
+if(body)body.classList.remove(‘open’);
+} else {
+header.classList.add(‘open’);
+if(body)body.classList.add(‘open’);
+}
+}
+
+// =================== HOME ===================
+function renderHome(){
+document.getElementById(‘home-name’).textContent=(profile.name||’’)+’.’;
+document.getElementById(‘home-avatar’).textContent=(profile.name||‘DM’).split(’ ‘).map(x=>x[0]).slice(0,2).join(’’).toUpperCase();
+document.getElementById(‘home-avatar’).onclick=()=>navTo(‘settings’);
+const lbl=document.getElementById(‘home-month-lbl’);
+if(lbl)lbl.textContent=MDE[currentMonth.month-1];
+const entries=getMonthEntries();
+const inc=entries.filter(e=>e.type===‘in’).reduce((s,e)=>s+e.amount,0);
+const exp=entries.filter(e=>e.type===‘out’).reduce((s,e)=>s+e.amount,0);
+const free=inc-exp;
+document.getElementById(‘home-free’).textContent=fmt(free);
+document.getElementById(‘home-free’).className=‘stat-v ‘+(free>=0?‘green’:‘red’);
+document.getElementById(‘home-cases’).textContent=String(cases.filter(c=>c.status!==‘erledigt’).length);
+document.getElementById(‘home-docs’).textContent=String(documents.length);
+const strip=document.getElementById(‘home-budget-strip’);
+strip.innerHTML=’’;
+Object.keys(budgets).slice(0,5).forEach(cat=>{
+const c=CM[cat];if(!c)return;
+const spent=entries.filter(e=>e.type===‘out’&&e.cat===cat).reduce((s,e)=>s+e.amount,0);
+const pct=budgets[cat]>0?Math.min(100,Math.round(spent/budgets[cat]*100)):0;
+const col=pct>100?‘var(–red)’:pct>75?‘var(–orange)’:c.color;
+const row=document.createElement(‘div’);row.className=‘mini-row’;
+row.innerHTML=’<span class="mini-icon">’+c.icon+’</span><span class="mini-name">’+cat+’</span><div class="mini-bar"><div class="mini-fill" style="width:0;background:'+col+'"></div></div><span class="mini-pct" style="color:'+col+'">’+pct+’%</span>’;
+row.onclick=()=>navTo(‘budget’);strip.appendChild(row);
+setTimeout(()=>row.querySelector(’.mini-fill’).style.width=pct+’%’,80);
+});
+renderFristCards();
+renderMassnahmen();
+renderSchutzWall();
+document.getElementById(‘case-dot’).style.display=cases.length?‘block’:‘none’;
+}
+
+function renderFristCards(){
+const dl=document.getElementById(‘home-deadlines’);if(!dl)return;dl.innerHTML=’’;
+const MOD_META={kk:{icon:‘🏥’,label:‘Krankenkasse’},betreibung:{icon:‘⚖️’,label:‘Betreibung’},rav:{icon:‘🏛️’,label:‘RAV’},alv:{icon:‘📋’,label:‘Arbeitslosenkasse’},miete:{icon:‘🏠’,label:‘Miete’},steuer:{icon:‘📊’,label:‘Steuern’},allgemein:{icon:‘📄’,label:‘Allgemein’},inkasso:{icon:‘📬’,label:‘Inkasso’},wohnen:{icon:‘🏠’,label:‘Wohnen/Miete’}};
+const openCases=cases.filter(c=>c.status!==‘erledigt’);
+const showList=openCases.sort((a,b)=>(a.dueDate||‘9999’).localeCompare(b.dueDate||‘9999’)).slice(0,6);
+if(!showList.length){dl.innerHTML=’<div class="frist-empty">Keine offenen Fristen.</div>’;return;}
+const MS=[‘JAN’,‘FEB’,‘MÄR’,‘APR’,‘MAI’,‘JUN’,‘JUL’,‘AUG’,‘SEP’,‘OKT’,‘NOV’,‘DEZ’];
+showList.forEach(c=>{
+const prio=c.priority||‘low’;
+const meta=MOD_META[c.module]||MOD_META[‘allgemein’];
+let day=’–’,mon=’—’;
+if(c.dueDate&&/\d{4}-\d{2}-\d{2}/.test(c.dueDate)){const d=new Date(c.dueDate+‘T12:00:00’);day=String(d.getDate());mon=MS[d.getMonth()]||’—’;}
+const badgeTxt=prio===‘urgent’?‘Dringend’:prio===‘soon’?‘Bald’:‘Offen’;
+const row=document.createElement(‘div’);row.className=‘frist-card’;
+row.innerHTML=’<div class="frist-left '+prio+'"><div class="frist-day">’+escapeHtml(day)+’</div><div class="frist-mon">’+escapeHtml(mon)+’</div></div>’+
+‘<div class="frist-body"><div class="frist-top"><span class="frist-ico">’+meta.icon+’</span><span class="frist-name">’+escapeHtml(c.title)+’</span><span class="frist-badge '+prio+'">’+badgeTxt+’</span></div>’+
+‘<div class="frist-sub">’+escapeHtml(meta.label)+’</div></div>’;
+row.onclick=()=>openCase(c.id);dl.appendChild(row);
+});
+}
+
+function renderMassnahmen(){
+const el=document.getElementById(‘home-massnahmen’);if(!el)return;el.innerHTML=’’;
+const recent=[…cases].sort((a,b)=>(b.updatedAt||b.createdAt||’’).localeCompare(a.updatedAt||a.createdAt||’’)).slice(0,3);
+if(!recent.length){el.innerHTML=’<div class="ma-empty">Noch keine Massnahmen.</div>’;return;}
+const MOD_ICO={betreibung:‘⚖️’,kk:‘🏥’,rav:‘🏛️’,wohnen:‘🏠’,steuer:‘📊’,allgemein:‘📄’};
+el.className=‘massnahmen-list’;
+recent.forEach(c=>{
+const prio=c.priority||‘low’;
+const ico=MOD_ICO[c.module]||‘📄’;
+const date=(c.updatedAt||c.createdAt||’’).slice(0,10);
+const dateLabel=date?new Date(date+‘T12:00:00’).toLocaleDateString(‘de-CH’,{day:‘numeric’,month:‘short’}):’’;
+const card=document.createElement(‘div’);card.className=‘ma-card ‘+prio;
+card.innerHTML=’<div class="ma-ico '+prio+'">’+ico+’</div>’+
+‘<div class="ma-body"><div class="ma-title">’+escapeHtml(c.title||‘Dokument’)+’</div>’+
+‘<div class="ma-meta"><span class="ma-module '+(c.module||'allgemein')+'">’+escapeHtml(c.module||‘allgemein’)+’</span>’+
+(c.dueLabel&&c.dueLabel!==‘Keine klare Frist’?’<span style="font-size:.7rem;color:var(--ink2)">· ‘+escapeHtml(c.dueLabel)+’</span>’:’’)+
+‘</div></div>’+
+‘<div class="ma-right"><div class="ma-date">’+escapeHtml(dateLabel)+’</div>’+
+‘<div class="ma-status '+(c.status||'offen')+'">’+(c.status===‘erledigt’?‘✓ Erledigt’:‘Offen’)+’</div></div>’;
+card.onclick=()=>openCase(c.id);el.appendChild(card);
+});
+}
+
+// =================== BUDGET ===================
+function renderBudget(){
+const entries=getMonthEntries();
+const inc=entries.filter(e=>e.type===‘in’).reduce((s,e)=>s+e.amount,0);
+const exp=entries.filter(e=>e.type===‘out’).reduce((s,e)=>s+e.amount,0);
+const bal=inc-exp;
+document.getElementById(‘budget-month’).textContent=MDE[currentMonth.month-1]+’ ‘+currentMonth.year;
+document.getElementById(‘budget-balance’).textContent=fmt(bal);
+document.getElementById(‘budget-balance’).className=‘bal-amt ‘+(bal>=0?‘pos’:‘neg’);
+document.getElementById(‘budget-inc’).textContent=fmt(inc);
+document.getElementById(‘budget-exp’).textContent=fmt(exp);
+const now=new Date();
+document.getElementById(‘budget-days’).textContent=(currentMonth.year===now.getFullYear()&&currentMonth.month===now.getMonth()+1)?Math.max(0,new Date(currentMonth.year,currentMonth.month,0).getDate()-now.getDate())+’ Tage noch’:’’;
+const total=Object.values(budgets).reduce((s,v)=>s+v,0);
+const sb=document.getElementById(‘stack-bar’);const sl=document.getElementById(‘stack-leg’);sb.innerHTML=’’;sl.innerHTML=’’;
+Object.keys(budgets).forEach(cat=>{
+const c=CM[cat];if(!c)return;
+const w=total?Math.round(budgets[cat]/total*100):0;
+const seg=document.createElement(‘div’);seg.className=‘seg’;seg.style.cssText=‘width:0;background:’+c.color;sb.appendChild(seg);
+setTimeout(()=>seg.style.width=w+’%’,70);
+const li=document.createElement(‘div’);li.className=‘leg’;li.innerHTML=’<div class="leg-dot" style="background:'+c.color+'"></div>’+cat;sl.appendChild(li);
+});
+const list=document.getElementById(‘budget-cats’);list.innerHTML=’’;
+Object.keys(budgets).forEach(cat=>{
+const c=CM[cat];if(!c)return;
+const spent=entries.filter(e=>e.type===‘out’&&e.cat===cat).reduce((s,e)=>s+e.amount,0);
+const bud=budgets[cat];const pct=bud?Math.min(100,Math.round(spent/bud*100)):0;
+const over=spent>bud&&bud>0;
+const col=over?‘var(–red)’:pct>75?‘var(–orange)’:c.color;
+const row=document.createElement(‘div’);row.className=‘cat-row’;
+row.innerHTML=’<div class="cat-top"><div class="cat-ico" style="background:'+c.bg+'">’+c.icon+’</div><div class="cat-info"><div class="cat-name">’+cat+’</div><div class="cat-detail">’+entries.filter(e=>e.type===‘out’&&e.cat===cat).length+’ Einträge</div></div><div class="cat-right"><div class="cat-sv" style="color:'+col+'">CHF ‘+spent.toFixed(0)+’</div><div class="cat-bv">/ CHF ‘+bud+’</div></div></div><div class="cat-bar"><div class="cat-fill" style="width:0;background:'+col+'"></div></div><div class="cat-foot"><div class="cat-rem" style="color:'+col+'">’+(over?‘⚠️ Limit überschritten’:pct>75?‘⚡ Fast aufgebraucht’:‘✓ Im Rahmen’)+’</div><div class="cat-pct">’+pct+’%</div></div>’;
+row.onclick=()=>openEntryModal(cat);list.appendChild(row);
+setTimeout(()=>row.querySelector(’.cat-fill’).style.width=pct+’%’,80);
+});
+renderSchutzWall();
+}
+
+function changeMonth(delta){currentMonth.month+=delta;if(currentMonth.month>12){currentMonth.month=1;currentMonth.year++;}if(currentMonth.month<1){currentMonth.month=12;currentMonth.year–;}renderBudget();renderHome();}
+
+function renderSchutzWall(){
+const entries=getMonthEntries();
+const inc=entries.filter(e=>e.type===‘in’).reduce((s,e)=>s+e.amount,0);
+let minimum=0;
+let haushaltSet=false;
+try{const h=JSON.parse(localStorage.getItem(‘kb_haushalt’)||’{}’);if(h.total){minimum=Number(h.total);haushaltSet=true;}}catch(e){}
+const swAlert=document.getElementById(‘schutz-alert’);
+const swInc=document.getElementById(‘schutz-inc’);
+const swMin=document.getElementById(‘schutz-min’);
+const swPf=document.getElementById(‘schutz-pfaend’);
+const swBarMin=document.getElementById(‘schutz-bar-min’);
+const swBarPf=document.getElementById(‘schutz-bar-pfaend’);
+const swDot=document.getElementById(‘schutz-pfaend-dot’);
+const swLbl=document.getElementById(‘schutz-pfaend-lbl’);
+const swKanton=document.getElementById(‘schutz-kanton-lbl’);
+const swMonth=document.getElementById(‘schutz-month-lbl’);
+if(swMonth)swMonth.textContent=MDE[currentMonth.month-1]+’ ‘+currentMonth.year;
+try{const h=JSON.parse(localStorage.getItem(‘kb_haushalt’)||’{}’);if(swKanton&&h.kanton)swKanton.textContent=‘Kanton ‘+h.kanton;}catch(e){}
+if(!haushaltSet && inc===0){
+if(swInc)swInc.textContent=’–’;
+if(swMin)swMin.textContent=’–’;
+if(swPf)swPf.textContent=’–’;
+if(swBarMin)swBarMin.style.width=‘0%’;
+if(swBarPf)swBarPf.style.width=‘0%’;
+if(swAlert){swAlert.className=‘schutz-alert partial’;swAlert.innerHTML=‘⚪ Bitte zuerst <b>Einnahmen erfassen</b> und Existenzminimum einstellen.’;}
+return;
+}
+const pfaendbar=Math.max(0,inc-minimum);
+const vollschutz=inc>0&&inc<=minimum;
+const pctMin=inc>0?Math.min(100,Math.round(minimum/inc*100)):100;
+const pctPfaend=inc>0?Math.min(100-pctMin,Math.round(pfaendbar/inc*100)):0;
+if(swInc)swInc.textContent=fmt(inc);
+if(swMin)swMin.textContent=fmt(minimum);
+if(swPf)swPf.textContent=vollschutz?‘CHF 0 (vollgeschützt)’:fmt(pfaendbar);
+setTimeout(()=>{
+if(swBarMin)swBarMin.style.width=pctMin+’%’;
+if(swBarPf){swBarPf.style.width=pctPfaend+’%’;swBarPf.style.left=pctMin+’%’;swBarPf.style.background=vollschutz?‘var(–green)’:‘var(–gold)’;swBarPf.style.borderRadius=pctPfaend<2?‘0’:‘0 999px 999px 0’;}
+},80);
+if(swDot)swDot.style.background=vollschutz?‘var(–green)’:‘var(–gold)’;
+if(swLbl)swLbl.textContent=vollschutz?‘Kein pfändbarer Betrag’:‘Pfändbarer Betrag’;
+if(!swAlert)return;
+if(inc===0){swAlert.className=‘schutz-alert partial’;swAlert.textContent=‘⚪ Noch keine Einnahmen für diesen Monat.’;}
+else if(vollschutz){swAlert.className=‘schutz-alert warn’;swAlert.textContent=‘🔴 Einkommen vollständig geschützt – kein pfändbarer Betrag.’;}
+else if(pfaendbar<300){swAlert.className=‘schutz-alert partial’;swAlert.textContent=‘🟡 Nur CHF ‘+pfaendbar.toFixed(0)+’ über dem Minimum – wenig Spielraum.’;}
+else{swAlert.className=‘schutz-alert safe’;swAlert.textContent=‘🟢 CHF ‘+pfaendbar.toFixed(0)+’ über deinem Existenzminimum – möglicher Spielraum für Ratenzahlungen.’;}
+}
+
+// =================== ADD ===================
+function renderAdd(){
+const d=document.getElementById(‘add-date’);if(d&&!d.value)d.value=new Date().toISOString().split(‘T’)[0];
+const grid=document.getElementById(‘cat-grid’);grid.innerHTML=’’;
+const show=selType===‘out’?CATS.filter(c=>![‘Lohn’,‘Soziales’].includes(c.id)):CATS.filter(c=>[‘Lohn’,‘Soziales’,‘Sonstiges’,‘Sparen’].includes(c.id));
+if(!show.find(c=>c.id===selCat))selCat=show[0]?.id||‘Sonstiges’;
+show.forEach(c=>{const b=document.createElement(‘div’);b.className=‘cat-btn’+(c.id===selCat?’ sel’:’’);b.innerHTML=’<span class="cat-btn-i">’+c.icon+’</span><span class="cat-btn-l">’+c.id+’</span>’;b.onclick=()=>{selCat=c.id;document.querySelectorAll(’.cat-btn’).forEach(x=>x.classList.remove(‘sel’));b.classList.add(‘sel’);};grid.appendChild(b);});
+document.getElementById(‘tt-out’).className=‘tt out’+(selType===‘out’?’ active’:’’);
+document.getElementById(‘tt-in’).className=‘tt in’+(selType===‘in’?’ active’:’’);
+document.getElementById(‘rec-switch’).classList.toggle(‘on’,recurring);
+}
+function setType(t){selType=t;selCat=t===‘out’?‘Lebensmittel’:‘Lohn’;renderAdd();}
+function toggleRecurring(){recurring=!recurring;document.getElementById(‘rec-switch’).classList.toggle(‘on’,recurring);}
+function saveBudgetEntry(){
+const amount=parseFloat(document.getElementById(‘add-amount’).value);
+const label=document.getElementById(‘add-label’).value.trim();
+const date=document.getElementById(‘add-date’).value;
+if(!amount||amount<=0){toast(‘Bitte Betrag eingeben’);return;}
+if(!label){toast(‘Bitte Bezeichnung eingeben’);return;}
+budgetEntries.push({id:nextBudgetId++,type:selType,cat:selCat,label,amount,date,recurring,source:‘manual’});
+saveJSON(STORAGE_KEYS.budgetEntries,budgetEntries);
+document.getElementById(‘add-amount’).value=’’;document.getElementById(‘add-label’).value=’’;recurring=false;
+renderAdd();renderBudget();renderHome();toast(‘Eintrag gespeichert ✓’);navTo(‘budget’);
+}
+
+// =================== CASES ===================
+function renderCases(){
+document.getElementById(‘cases-sub’).textContent=cases.length+’ gespeicherte Fälle · ‘+documents.length+’ Dokumente lokal’;
+const list=document.getElementById(‘cases-list’);
+if(!cases.length){list.innerHTML=’<div class="empty"><div class="empty-i">📁</div>Noch keine Fälle.</div>’;return;}
+list.innerHTML=’’;
+[…cases].sort((a,b)=>(b.updatedAt||’’).localeCompare(a.updatedAt||’’)).forEach(item=>{
+const cls=item.priority===‘urgent’?‘c-red’:item.priority===‘soon’?‘c-orange’:‘c-green’;
+const txt=item.priority===‘urgent’?‘Dringend’:item.priority===‘soon’?‘Bald’:‘Erledigt’;
+const row=document.createElement(‘div’);row.className=‘case-item’;
+const pCount=proofs.filter(p=>p.caseId===item.id).length;
+const dCount=documents.filter(d=>d.caseId===item.id).length;
+row.innerHTML=’<div class="case-emo">’+(item.emoji||‘📄’)+’</div><div class="case-main"><div class="case-name">’+escapeHtml(item.title)+’</div><div class="case-meta">’+escapeHtml(item.dueLabel||‘Keine klare Frist’)+’</div><div class="case-line">’+escapeHtml(item.module||‘allgemein’)+’ · ‘+dCount+’ Dok · ‘+pCount+’ Belege’+(item.id.startsWith(‘demo_’)?’’:’’)+’</div></div><span class="chip '+cls+'">’+txt+’</span>’;
+row.onclick=()=>openCase(item.id);list.appendChild(row);
+});
+}
+
+function openCase(caseId){
+const c=cases.find(x=>x.id===caseId);if(!c)return;
+const caseDocs=documents.filter(d=>d.caseId===caseId);
+const letter=c.analysis?.antwortbrief||’’;
+const hasLetter=!!letter.trim();
+const shareHTML=hasLetter?’<div class="m-title" style="font-size:1rem;margin-top:12px">✉️ Antwortbrief</div><div style="background:var(--bg2);border-radius:12px;padding:10px 12px;font-size:.78rem;color:var(--ink2);margin-bottom:10px;line-height:1.5;font-style:italic">’+escapeHtml(letter.slice(0,120))+’…</div><button onclick="copyCaseLetter(\''+caseId+'\')" style="width:100%;padding:12px;border-radius:11px;background:var(--blue,#2980b9);color:#fff;border:none;font-size:.84rem;font-weight:700;cursor:pointer;margin-bottom:4px">📋 Text kopieren</button>’  :’’;
+const s=document.getElementById(‘case-sheet’);
+s.innerHTML=’<div class="handle"></div><div class="m-title">’+escapeHtml(c.title)+’</div><div class="m-sub">’+escapeHtml(c.module||‘allgemein’)+’ · ‘+escapeHtml(c.dueLabel||‘Keine klare Frist’)+’</div><div class="m-card"><div class="kv"><div class="kv-k">Status</div><div class="kv-v">’+escapeHtml(c.status||‘offen’)+’</div></div><div class="kv"><div class="kv-k">Priorität</div><div class="kv-v">’+escapeHtml(c.priority||‘soon’)+’</div></div><div class="kv" style="border:none"><div class="kv-k">Dokumente</div><div class="kv-v">’+caseDocs.length+’</div></div></div>’+shareHTML+’<div class="m-row">’+(c.analysis?’<button class="btn-p" onclick="reopenAnalysis(\''+c.id+'\')">Analyse öffnen</button>’:’<button class="btn-s" onclick="toast(\'Keine Analyse vorhanden\')">Keine KI-Analyse</button>’)+’<button class="btn-s" onclick="markCaseDone(\''+c.id+'\')">Erledigt</button></div>’;
+document.getElementById(‘case-modal’).classList.add(‘open’);
+}
+function closeCaseModal(e){if(e.target===document.getElementById(‘case-modal’))document.getElementById(‘case-modal’).classList.remove(‘open’);}
+function _getCaseLetter(caseId){const c=cases.find(x=>x.id===caseId);return c?.analysis?.antwortbrief||’’;}
+function copyCaseLetter(caseId){const txt=_getCaseLetter(caseId);if(!txt){toast(‘Kein Text vorhanden’);return;}if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast(‘✓ Kopiert’));}else{const ta=document.createElement(‘textarea’);ta.value=txt;ta.style.cssText=‘position:fixed;opacity:0’;document.body.appendChild(ta);ta.select();document.execCommand(‘copy’);document.body.removeChild(ta);toast(‘✓ Kopiert’);}}
+function reopenAnalysis(caseId){const c=cases.find(x=>x.id===caseId);if(!c||!c.analysis)return;lastResult=c.analysis;renderResult(lastResult);document.getElementById(‘case-modal’).classList.remove(‘open’);navTo(‘result’);document.querySelectorAll(’.nt’).forEach(t=>t.classList.remove(‘active’));}
+function markCaseDone(caseId){const c=cases.find(x=>x.id===caseId);if(!c)return;c.status=‘erledigt’;c.updatedAt=new Date().toISOString();saveJSON(STORAGE_KEYS.cases,cases);document.getElementById(‘case-modal’).classList.remove(‘open’);renderCases();renderHome();toast(‘Fall erledigt ✓’);}
+
+// =================== SETTINGS ===================
+function renderSettings(){
+document.getElementById(‘pf-name’).value=profile.name||’’;
+document.getElementById(‘pf-address’).value=profile.address||’’;
+document.getElementById(‘pf-phone’).value=profile.phone||’’;
+document.getElementById(‘pf-email’).value=profile.email||’’;
+try{const h=JSON.parse(localStorage.getItem(‘kb_haushalt’)||’{}’);const ks=document.getElementById(‘pf-kanton’);if(ks&&h.kanton)ks.value=h.kanton;const ss=document.getElementById(‘pf-status’);if(ss&&h.status)ss.value=h.status;}catch{}
+updateApiKeyStatus();
+}
+function saveProfile(){
+profile={name:document.getElementById(‘pf-name’).value.trim(),address:document.getElementById(‘pf-address’).value.trim(),phone:document.getElementById(‘pf-phone’).value.trim(),email:document.getElementById(‘pf-email’).value.trim()};
+saveJSON(STORAGE_KEYS.profile,profile);
+try{
+const h=JSON.parse(localStorage.getItem(‘kb_haushalt’)||’{}’);
+const kanton=document.getElementById(‘pf-kanton’)?.value||h.kanton||‘AG’;
+const status=document.getElementById(‘pf-status’)?.value||h.status||‘alleinstehend’;
+const KNAME={AG:‘Aargau’,ZH:‘Zürich’,BE:‘Bern’,BS:‘Basel-Stadt’,BL:‘Basel-Landschaft’,LU:‘Luzern’,SG:‘St. Gallen’,SO:‘Solothurn’,TI:‘Tessin’,VD:‘Waadt’,GE:‘Genf’,VS:‘Wallis’,FR:‘Freiburg’,GR:‘Graubünden’,TG:‘Thurgau’,ZG:‘Zug’,SH:‘Schaffhausen’,SZ:‘Schwyz’,OW:‘Obwalden’,NW:‘Nidwalden’,UR:‘Uri’,GL:‘Glarus’,JU:‘Jura’,NE:‘Neuenburg’};
+const kantonName=KNAME[kanton]||kanton;
+// Kantonsspezifische Grundbeträge
+const KBASE={AG:1200,ZH:1200,BE:1200,BS:1300,BL:1200,LU:1200,SG:1200,SO:1200,TI:1200,VD:1200,GE:1300,VS:1200,FR:1200,GR:1200,TG:1200,ZG:1250,SH:1200,SZ:1200,OW:1200,NW:1200,UR:1200,GL:1200,JU:1200,NE:1200};
+const KPAAR={AG:1700,ZH:1700,BE:1700,BS:1800,BL:1700,LU:1700,SG:1700,SO:1700,TI:1700,VD:1700,GE:1850,VS:1700,FR:1700,GR:1700,TG:1700,ZG:1750,SH:1700,SZ:1700,OW:1700,NW:1700,UR:1700,GL:1700,JU:1700,NE:1700};
+const KALLEINERZ={AG:1350,ZH:1350,BE:1350,BS:1450,BL:1350,LU:1350,SG:1350,SO:1350,TI:1350,VD:1350,GE:1450,VS:1350,FR:1350,GR:1350,TG:1350,ZG:1400,SH:1350,SZ:1350,OW:1350,NW:1350,UR:1350,GL:1350,JU:1350,NE:1350};
+const baseMap={alleinstehend:KBASE[kanton]||1200,paar:KPAAR[kanton]||1700,alleinerziehend:KALLEINERZ[kanton]||1350};
+const base=baseMap[status]||1200;
+const ky=h.kidsYoung||0,ko=h.kidsOld||0;
+const kind10=kanton===‘BS’||kanton===‘GE’?450:kanton===‘ZG’?420:400;
+const kind10p=kanton===‘BS’||kanton===‘GE’?650:kanton===‘ZG’?620:600;
+const total=base+(ky*kind10)+(ko*kind10p)+(h.miete||0)+(h.kk||0);
+localStorage.setItem(‘kb_haushalt’,JSON.stringify({…h,kanton,status,total,source:‘settings’}));
+// Sync ALL kanton selects across the app
+[‘em-kanton’].forEach(id=>{const el=document.getElementById(id);if(el)el.value=kanton;});
+const us=document.getElementById(‘user-status’);if(us)us.value=status;
+// Update kanton hint in budget panel
+updateKantonHint();
+// Update budget title to reflect new kanton
+const ht=document.getElementById(‘haushalt-toggle’);
+if(ht)ht.textContent=‘Berechnen →’;
+// Show confirmation with kanton name
+renderHome();renderBudget();renderSchutzWall();
+toast(‘✓ Profil gespeichert · Kanton ‘+kantonName+’ aktiv’);
+}catch(e){
+renderHome();renderBudget();renderSchutzWall();
+toast(‘Profil gespeichert’);
+}
+}
+
+async function analyzeDocument(payload){
+const requestText=[payload.pdfName?‘PDF: ‘+payload.pdfName:’’,payload.text||’’].filter(Boolean).join(’\n\n’).trim();
+const apiKey=getApiKey();
+if(apiKey){
+try{const raw=await callAnthropicDirect(requestText,payload.imageB64||null,apiKey);return normalizePayload(raw);}
+catch(err){console.error(‘API Fehler:’,err);toast(‘API-Fehler – bitte Key prüfen’);}
+}
+return normalizePayload(demoAnalyze(requestText,payload.pdfName||’’));
+}
+
+function normalizePayload(body){
+if(!body)return null;
+const raw=body.data?body.data:body;
+if(!raw||typeof raw!==‘object’)return null;
+const n={…raw};
+if(!Array.isArray(n.proofs)&&Array.isArray(n.proof_check)){n.proofs=n.proof_check.map(p=>({title:p.titel||p.title||‘Beleg’,reason:`${p.status?'['+p.status+'] ':''}${p.warum||p.reason||''}`.trim()}));}
+if(!Array.isArray(n.proofs))n.proofs=[];
+if(!Array.isArray(n.budget_impacts))n.budget_impacts=[];
+if(!Array.isArray(n.todos))n.todos=[];
+return n;
+}
+
+function getApiKey(){try{return localStorage.getItem(‘kb_apikey’)||’’}catch{return’’}}
+function setApiKey(key){try{localStorage.setItem(‘kb_apikey’,key)}catch{}}
+function clearApiKey(){try{localStorage.removeItem(‘kb_apikey’)}catch{}}
+function updateApiKeyStatus(){const node=document.getElementById(‘settings-apikey-status’);if(!node)return;const key=getApiKey();node.textContent=key?‘gesetzt ✓ (echte KI aktiv)’:‘nicht gesetzt (Basis-Analyse)’;node.style.color=key?‘var(–green)’:‘var(–ink2)’;}
+function showApiKeyModal(onDone){const modal=document.getElementById(‘apikey-modal’);const input=document.getElementById(‘apikey-inp’);const err=document.getElementById(‘apikey-err’);input.value=getApiKey();err.style.display=‘none’;modal.classList.add(‘open’);setTimeout(()=>input.focus(),120);document.getElementById(‘apikey-save’).onclick=()=>{const value=input.value.trim();if(value&&!value.startsWith(‘sk-ant-’)){err.style.display=‘block’;return;}err.style.display=‘none’;if(value)setApiKey(value);else clearApiKey();modal.classList.remove(‘open’);updateApiKeyStatus();if(onDone)onDone(value||null);};document.getElementById(‘apikey-cancel’).onclick=()=>{modal.classList.remove(‘open’);if(onDone)onDone(null);};}
+function changeApiKey(){showApiKeyModal((value)=>{toast(value?‘API-Key gespeichert ✓ – echte KI aktiv!’:‘Abgebrochen’);});}
+
+async function callAnthropicDirect(text,imageB64,apiKey){
+const systemPrompt=`Du bist ein Verwaltungsassistent für Schweizer Behördenbriefe. Analysiere Briefe und antworte NUR als reines JSON ohne Markdown. Struktur: {"typ":"","emoji":"","prioritaet":"urgent|soon|low","prioritaet_icon":"🔴|🟠|🟢","prioritaet_titel":"","prioritaet_sub":"","erklaerung":"","frist_datum":"","frist_tag":"","frist_monat":"","frist_klasse":"urgent|soon|low","frist_sub":"","frist_erklaerung":"","todos":[{"text":""}],"antwortbrief":"","finanz_betrag":"","finanz_einheit":"","finanz_erklaerung":"","tipp":"","case_title":"","case_module":"betreibung|kk|steuer|allgemein","proofs":[{"title":"","reason":""}],"budget_impacts":[{"label":"","cat":"","type":"in|out","amount":0,"date":"YYYY-MM-DD","recurring":false}]}`;
+const content=[];
+if(imageB64){const mediaType=imageB64.startsWith(‘data:image/png’)?‘image/png’:‘image/jpeg’;const data=imageB64.includes(’,’)?imageB64.split(’,’)[1]:imageB64;content.push({type:‘image’,source:{type:‘base64’,media_type:mediaType,data}});}
+content.push({type:‘text’,text:text||‘Analysiere dieses Dokument.’});
+const resp=await fetch(‘https://api.anthropic.com/v1/messages’,{method:‘POST’,headers:{‘Content-Type’:‘application/json’,‘x-api-key’:apiKey,‘anthropic-version’:‘2023-06-01’,‘anthropic-dangerous-direct-browser-access’:‘true’},body:JSON.stringify({model:‘claude-sonnet-4-6’,max_tokens:1800,system:systemPrompt,messages:[{role:‘user’,content}]})});
+if(!resp.ok){const err=await resp.json().catch(()=>({error:{message:‘Unbekannter Fehler’}}));throw new Error(err.error?.message||`API Fehler ${resp.status}`);}
+const data=await resp.json();const raw=(data.content||[]).map(part=>part.text||’’).join(’’);const clean=raw.replace(/^`json\s*/i,'').replace(/`$/i,’’).trim();return JSON.parse(clean);
+}
+
+function demoAnalyze(text,pdfName){
+const t=(text||’’).toLowerCase()+’ ‘+(pdfName||’’).toLowerCase();
+if(t.includes(‘betreibung’)||t.includes(‘zahlungsbefehl’)||t.includes(‘rechtsvorschlag’))return{typ:‘Betreibung / Zahlungsbefehl’,emoji:‘⚖️’,prioritaet:‘urgent’,prioritaet_icon:‘🔴’,prioritaet_titel:‘Schnell reagieren – Frist läuft’,prioritaet_sub:‘Die Frist für den Rechtsvorschlag ist kurz.’,erklaerung:‘Das ist ein Zahlungsbefehl. Du solltest nicht einfach abwarten, weil sonst zusätzliche Folgen entstehen können. Der Rechtsvorschlag stoppt die Betreibung sofort und kostet nichts.’,frist_datum:‘20. März 2026’,frist_tag:‘20’,frist_monat:‘MRZ’,frist_klasse:‘urgent’,frist_sub:‘Prüfen, ob du bezahlen oder Rechtsvorschlag erheben willst.’,frist_erklaerung:‘Wenn du die Frist verpasst, wird das Verfahren weitergeführt und es wird teurer.’,todos:[{text:‘Betrag, Absender und Forderung prüfen’},{text:‘Entscheiden: Rechtsvorschlag oder zahlen?’},{text:‘Belege sammeln’}],antwortbrief:‘Betreibungsamt\n\nBetreff: Rechtsvorschlag\n\nSehr geehrte Damen und Herren\n\nHiermit erhebe ich fristgerecht Rechtsvorschlag gegen den Zahlungsbefehl. Ich bitte um Bestätigung.\n\nFreundliche Grüsse\n’+profile.name+’\n’+profile.address,finanz_betrag:“CHF 1’240”,finanz_einheit:‘mögliche Hauptforderung’,finanz_erklaerung:‘Wenn du nichts machst, können Gebühren und Folgekosten dazukommen.’,tipp:‘Rechtsvorschlag kostet nichts und stoppt die Betreibung sofort.’,case_title:‘Betreibung / Zahlungsbefehl’,case_module:‘betreibung’,proofs:[{title:‘Zahlungsbefehl Original’,reason:‘Forderung und Frist dokumentieren.’},{title:‘Vertrag oder Rechnung’,reason:‘Prüfen ob Forderung korrekt ist.’}],budget_impacts:[{label:‘Betreibungsforderung’,cat:‘Schulden’,type:‘out’,amount:1240,date:new Date().toISOString().slice(0,10),recurring:false}]};
+if(t.includes(‘krankenkasse’)||t.includes(‘prämie’)||t.includes(‘css’))return{typ:‘Krankenkassen-Mahnung’,emoji:‘🏥’,prioritaet:‘urgent’,prioritaet_icon:‘🔴’,prioritaet_titel:‘Jetzt prüfen – Betreibung droht’,prioritaet_sub:‘Frühzeitiger Kontakt verhindert Zusatzkosten.’,erklaerung:‘Das ist eine Mahnung der Krankenkasse wegen offener Prämien. Wenn du nicht reagierst, kommt Betreibung mit Zusatzkosten.’,frist_datum:‘20. März 2026’,frist_tag:‘20’,frist_monat:‘MRZ’,frist_klasse:‘urgent’,frist_sub:‘Offene Beträge prüfen und Kontakt aufnehmen.’,frist_erklaerung:‘Nach Fristablauf kommen Mahn- und Betreibungskosten dazu.’,todos:[{text:‘Betrag und Monate kontrollieren’},{text:‘Ratenzahlung oder IPV prüfen’},{text:‘Antwort vorbereiten’}],antwortbrief:‘CSS Versicherung AG\n\nBetreff: Ratenzahlungsgesuch\n\nSehr geehrte Damen und Herren\n\nIch bitte um Prüfung einer Ratenzahlung für den offenen Betrag.\n\nFreundliche Grüsse\n’+profile.name+’\n’+profile.address,finanz_betrag:‘CHF 398’,finanz_einheit:‘aktuelle Rate’,finanz_erklaerung:‘Frühes Reagieren verhindert Mahn- und Inkassokosten.’,tipp:‘Viele KK gewähren bei frühem Kontakt Ratenzahlung.’,case_title:‘Krankenkassen-Mahnung’,case_module:‘kk’,proofs:[{title:‘Letzte Prämienrechnung’,reason:‘Offene Monate dokumentieren.’},{title:‘Lohnausweis’,reason:‘Für mögliche Prämienverbilligung.’}],budget_impacts:[{label:‘KK Mahnung’,cat:‘Gesundheit’,type:‘out’,amount:398,date:new Date().toISOString().slice(0,10),recurring:false}]};
+if(t.includes(‘steuer’))return{typ:‘Steuerbrief / Erinnerung’,emoji:‘📊’,prioritaet:‘soon’,prioritaet_icon:‘🟠’,prioritaet_titel:‘Diese Woche einreichen’,prioritaet_sub:‘Fristverlängerung jederzeit möglich.’,erklaerung:‘Erinnerung zur Steuererklärung. Fristverlängerung kostet nichts und ist fast immer möglich.’,frist_datum:‘31. März 2026’,frist_tag:‘31’,frist_monat:‘MRZ’,frist_klasse:‘soon’,frist_sub:‘Steuererklärung einreichen oder Fristverlängerung.’,frist_erklaerung:‘Ohne Reaktion folgt eine Schätzung, die oft höher ausfällt.’,todos:[{text:‘Prüfen welche Unterlagen fehlen’},{text:‘Fristverlängerung online beantragen’},{text:‘Lohnausweis und Belege sammeln’}],antwortbrief:‘Steueramt Aargau\n\nBetreff: Fristverlängerungsgesuch\n\nSehr geehrte Damen und Herren\n\nIch bitte um Fristverlängerung zur Einreichung meiner Steuerunterlagen.\n\nFreundliche Grüsse\n’+profile.name+’\n’+profile.address,finanz_betrag:‘CHF 0’,finanz_einheit:‘keine Sofortzahlung’,finanz_erklaerung:‘Fehler und Schätzungen vermeiden.’,tipp:‘Fristverlängerung online beantragen ist schnell und kostenlos.’,case_title:‘Steuerbrief / Erinnerung’,case_module:‘steuer’,proofs:[{title:‘Lohnausweis’,reason:‘Grundlage.’},{title:‘KK-Nachweis’,reason:‘Für Abzüge.’}],budget_impacts:[]};
+return{typ:‘Allgemeines Schreiben’,emoji:‘📄’,prioritaet:‘soon’,prioritaet_icon:‘🟠’,prioritaet_titel:‘Diese Woche anschauen’,prioritaet_sub:‘Nicht zu lange liegenlassen.’,erklaerung:‘Ein wichtiges Schreiben. Betrag, Frist und der geforderte nächste Schritt sollten geprüft werden.’,frist_datum:‘Keine klare Frist’,frist_tag:’–’,frist_monat:’—’,frist_klasse:‘low’,frist_sub:‘Dokument genau lesen.’,frist_erklaerung:‘Solche Schreiben sollten nicht ignoriert werden.’,todos:[{text:‘Absender und Forderung prüfen’},{text:‘Betrag und Frist notieren’}],antwortbrief:‘Betreff: Rückfrage\n\nSehr geehrte Damen und Herren\n\nIch habe Ihr Schreiben erhalten. Bitte bestätigen Sie die offenen Punkte.\n\nFreundliche Grüsse\n’+profile.name+’\n’+profile.address,finanz_betrag:‘CHF –’,finanz_einheit:‘abhängig vom Fall’,finanz_erklaerung:‘Wichtig: Folgekosten durch spätes Reagieren vermeiden.’,tipp:‘Datum, Absender, Forderung und Frist festhalten.’,case_title:‘Allgemeines Schreiben’,case_module:‘allgemein’,proofs:[{title:‘Originaldokument’,reason:‘Lokal ablegen.’},{title:‘Relevante Belege’,reason:‘Alles sammeln.’}],budget_impacts:[]};
+}
+
+function handleApiResponse(data){
+if(!data||typeof data!==‘object’)return;
+const MODULE_COLOR={betreibung:‘mod-betreibung’,kk:‘mod-kk’,rav:‘mod-rav’,wohnen:‘mod-wohnen’,steuer:‘mod-steuer’,allgemein:‘mod-allgemein’};
+const modClass=MODULE_COLOR[data.case_module]||‘mod-allgemein’;
+const existingBar=document.getElementById(‘result-modul-bar’);if(existingBar)existingBar.remove();
+const MODULE_LABEL={betreibung:‘⚖️ Betreibung / SchKG’,kk:‘🏥 Krankenkasse’,rav:‘🏛️ RAV’,wohnen:‘🏠 Wohnen / Miete’,steuer:‘📊 Steuern’,allgemein:‘📄 Allgemein’};
+const barEl=document.createElement(‘div’);barEl.id=‘result-modul-bar’;barEl.className=‘result-modul-bar ‘+modClass;
+barEl.innerHTML=(MODULE_LABEL[data.case_module]||‘📄 Dokument’)+’<span style="margin-left:auto;font-size:.7rem;opacity:.7">’+‘KI erkannt’+’</span>’;
+const wrap=document.getElementById(‘res-title-wrap’);if(wrap)wrap.parentNode.insertBefore(barEl,wrap);
+const impacts=Array.isArray(data.budget_impacts)?data.budget_impacts:[];
+const CAT_ALIAS={‘Einnahmen’:‘Lohn’,‘Lohn / ALV’:‘Lohn’,‘Gesundheit / KK’:‘Gesundheit’,‘Krankenkasse’:‘Gesundheit’,‘Wohnen / NK’:‘Wohnen’,‘Miete’:‘Wohnen’,‘Schulden / Betreibung’:‘Schulden’,‘Betreibung’:‘Schulden’};
+let autoAdded=0;const today=new Date().toISOString().slice(0,10);
+impacts.forEach(item=>{const rawCat=item.cat||‘Sonstiges’;const cat=CAT_ALIAS[rawCat]||rawCat;const amount=Number(item.amount||0);if(!amount||amount<=0)return;budgetEntries.push({id:nextBudgetId++,type:item.type||‘out’,cat,label:(item.label||data.typ||‘KI-Analyse’)+’ 🤖’,amount,date:item.date||today,recurring:!!item.recurring,source:‘ai_auto’});autoAdded++;});
+if(autoAdded>0){saveJSON(STORAGE_KEYS.budgetEntries,budgetEntries);renderBudget();renderHome();}
+const impactPreview=document.getElementById(‘res-impact-preview’);
+if(impactPreview){
+if(impacts.length){
+impactPreview.style.display=‘block’;
+impactPreview.innerHTML=’<div style="font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px">💶 Budget-Auswirkung <span class="auto-tag">automatisch erkannt</span></div>’+
+impacts.map(i=>{const cat=CAT_ALIAS[i.cat||’’]||i.cat||‘Sonstiges’;const amt=Number(i.amount||0);const cls=(i.type||‘out’)===‘in’?‘impact-type-in’:‘impact-type-out’;const sign=(i.type||‘out’)===‘in’?’+’:‘−’;return’<div class="budget-impact-row"><span>’+escapeHtml(i.label||cat)+’</span><span class="'+cls+'">’+sign+’ CHF ‘+amt.toFixed(2)+(i.recurring?’ 🔁’:’’)+’</span></div>’;}).join(’’)+
+(autoAdded>0?’<div style="margin-top:8px;font-size:.74rem;color:var(--green)">✓ ‘+autoAdded+’ Eintrag’+(autoAdded>1?‘e’:’’)+’ automatisch ins Budget übernommen</div>’:’’);
+}else{impactPreview.style.display=‘none’;}
+}
+if(autoAdded>0)toast(autoAdded+’ Budget-Eintrag’+(autoAdded>1?‘e’:’’)+’ automatisch übernommen ✓’);
+// Render the result screen and store for later
+lastResult=data;
+renderResult(data);
+// Show native share button if available
+const nb=document.getElementById(‘btn-share-native’);
+if(nb)nb.style.display=navigator.share?‘flex’:‘none’;
+}
+
+function renderResult(r){
+document.getElementById(‘res-title’).innerHTML=escapeHtml(r.typ||‘Analyse’)+(getApiKey()?’’:’’);
+const pr=document.getElementById(‘res-prio’);pr.className=‘prio ‘+(r.prioritaet||‘urgent’);
+document.getElementById(‘res-prio-ico’).textContent=r.prioritaet_icon||‘🔴’;
+document.getElementById(‘res-prio-lbl’).textContent=r.prioritaet===‘urgent’?‘Dringend’:r.prioritaet===‘soon’?‘Bald’:‘Kein Stress’;
+document.getElementById(‘res-prio-title’).textContent=r.prioritaet_titel||’’;
+document.getElementById(‘res-prio-sub’).textContent=r.prioritaet_sub||’’;
+document.getElementById(‘res-expl’).innerHTML=’<p>’+escapeHtml(r.erklaerung||’’).replace(/\n/g,’</p><p>’)+’</p>’;
+document.getElementById(‘res-cal’).className=‘cal-box ‘+(r.frist_klasse||‘urgent’);
+document.getElementById(‘res-cal-m’).textContent=r.frist_monat||‘MRZ’;
+document.getElementById(‘res-cal-d’).textContent=r.frist_tag||’?’;
+document.getElementById(‘res-due-date’).textContent=r.frist_datum||‘Unbekannt’;
+document.getElementById(‘res-due-sub’).textContent=r.frist_sub||’’;
+document.getElementById(‘res-due-text’).innerHTML=’<p>’+escapeHtml(r.frist_erklaerung||’’)+’</p>’;
+const tl=document.getElementById(‘res-todos’);tl.innerHTML=’’;
+(r.todos||[]).forEach(t=>{const div=document.createElement(‘div’);div.className=‘todo’;div.innerHTML=’<div class="todo-box">✓</div><div class="todo-text">’+escapeHtml(t.text||’’)+’</div>’;div.onclick=()=>div.classList.toggle(‘checked’);tl.appendChild(div);});
+const pl=document.getElementById(‘res-proofs’);pl.innerHTML=’’;
+(Array.isArray(r.proofs)&&r.proofs.length?r.proofs:inferProofs(r)).forEach((p,i)=>{const row=document.createElement(‘div’);row.className=‘proof’;row.innerHTML=’<div class="proof-n">’+(i+1)+’</div><div><div class="proof-title">’+escapeHtml(p.title||’’)+’</div><div class="proof-sub">’+escapeHtml(p.reason||’’)+’</div></div>’;pl.appendChild(row);});
+document.getElementById(‘res-fin-amt’).textContent=r.finanz_betrag||‘CHF –’;
+document.getElementById(‘res-fin-unit’).textContent=r.finanz_einheit||’’;
+document.getElementById(‘res-fin-text’).textContent=r.finanz_erklaerung||’’;
+document.getElementById(‘res-tip’).innerHTML=’<p>’+escapeHtml(r.tipp||’’)+’</p>’;
+const rta=document.getElementById(‘response-text’);const rcon=document.getElementById(‘response-container’);
+if(rta&&r.antwortbrief){rta.value=r.antwortbrief;updateCharCount();}else if(rta){rta.value=’’;rta.placeholder=‘Hier eigenen Text eingeben und teilen…’;}
+if(rcon)rcon.classList.add(‘show’);
+const nb=document.getElementById(‘btn-share-native’);
+if(nb)nb.style.display=navigator.share?‘flex’:‘none’;
+}
+
+function saveCaseFromAnalysis(){
+if(!lastResult||!lastDocumentId)return;
+const caseId=‘case_’+Date.now();
+const caseItem={id:caseId,title:lastResult.case_title||lastResult.typ||‘Dokument’,typ:lastResult.typ||‘Dokument’,module:lastResult.case_module||‘allgemein’,priority:lastResult.prioritaet||‘soon’,status:‘offen’,dueDate:inferDeadlineIso(lastResult.frist_datum),dueLabel:lastResult.frist_datum||‘Keine klare Frist’,emoji:lastResult.emoji||‘📄’,analysis:lastResult,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+cases.unshift(caseItem);const doc=documents.find(d=>d.id===lastDocumentId);if(doc)doc.caseId=caseId;
+saveJSON(STORAGE_KEYS.cases,cases);saveJSON(STORAGE_KEYS.documents,documents);renderCases();renderHome();toast(‘Als Fall gespeichert ✓’);document.getElementById(‘case-dot’).style.display=‘block’;
+}
+
+function applyBudgetSuggestion(){
+if(!lastResult){toast(‘Keine Analyse vorhanden’);return;}
+const impacts=Array.isArray(lastResult.budget_impacts)?lastResult.budget_impacts:[];
+if(impacts.length){impacts.forEach(i=>budgetEntries.push({id:nextBudgetId++,type:i.type||‘out’,cat:i.cat||inferCategory(lastResult),label:i.label||lastResult.typ||‘Dokument’,amount:Number(i.amount)||0,date:i.date||new Date().toISOString().slice(0,10),recurring:!!i.recurring,source:‘ai_suggestion’}));saveJSON(STORAGE_KEYS.budgetEntries,budgetEntries);renderBudget();renderHome();toast(impacts.length+’ Budgeteintrag’+(impacts.length===1?’’:‘e’)+’ übernommen ✓’);navTo(‘budget’);return;}
+const amount=parseMoney(lastResult.finanz_betrag);if(!amount){toast(‘Kein klarer Betrag – bitte manuell erfassen’);navTo(‘add’);return;}
+budgetEntries.push({id:nextBudgetId++,type:‘out’,cat:inferCategory(lastResult),label:(lastResult.typ||‘Dokument’)+’ · übernommen’,amount,date:new Date().toISOString().slice(0,10),recurring:false,source:‘ai_suggestion’});
+saveJSON(STORAGE_KEYS.budgetEntries,budgetEntries);renderBudget();renderHome();toast(‘Budgeteintrag übernommen ✓’);navTo(‘budget’);
+}
+
+function saveDocumentLocally(){
+const text=document.getElementById(‘scan-text’).value.trim();
+if(!text&&!uploadedImage&&!uploadedPdfName){toast(‘Bitte Text eingeben oder Dokument hochladen’);return;}
+const docId=‘doc_’+Date.now();const caseId=‘case_’+Date.now();
+const title=uploadedPdfName||uploadedFileName||text.slice(0,40)||‘Lokales Dokument’;
+documents.unshift({id:docId,caseId,fileName:title,kind:‘text’,extractedText:text.slice(0,3000),createdAt:new Date().toISOString()});
+cases.unshift({id:caseId,title,typ:‘Lokales Dokument’,module:‘allgemein’,priority:‘soon’,status:‘offen’,dueDate:null,dueLabel:‘Keine klare Frist’,emoji:‘📄’,analysis:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
+saveJSON(STORAGE_KEYS.documents,documents);saveJSON(STORAGE_KEYS.cases,cases);renderCases();renderHome();toast(‘Lokal gespeichert ✓’);removeFile({stopPropagation:function(){}});document.getElementById(‘scan-text’).value=’’;navTo(‘cases’);
+}
+
+function updateCharCount(){const ta=document.getElementById(‘response-text’);const cc=document.getElementById(‘response-char-count’);if(!ta||!cc)return;cc.textContent=ta.value.length+’ Zeichen’;}
+function copyToClipboard(){const txt=document.getElementById(‘response-text’)?.value||’’;if(!txt){toast(‘Kein Text vorhanden’);return;}if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast(‘✓ Kopiert – in Mail oder Word einfügen’));}else{const ta=document.createElement(‘textarea’);ta.value=txt;ta.style.cssText=‘position:fixed;opacity:0’;document.body.appendChild(ta);ta.select();document.execCommand(‘copy’);document.body.removeChild(ta);toast(‘✓ Kopiert’);}}
+function shareResponse(channel){
+const txt=document.getElementById(‘response-text’)?.value||’’;
+if(!txt){toast(‘Kein Text vorhanden’);return;}
+const title=document.getElementById(‘res-title’)?.textContent||‘KlarBrief Antwort’;
+const subject=encodeURIComponent(‘Antwort: ‘+title);
+const body=encodeURIComponent(txt);
+if(channel===‘whatsapp’){
+window.open(‘https://wa.me/?text=’+encodeURIComponent(txt),’_blank’);
+} else if(channel===‘email’){
+window.location.href=‘mailto:?subject=’+subject+’&body=’+body;
+}
+}
+function shareNative(){
+const txt=document.getElementById(‘response-text’)?.value||’’;
+if(!txt){toast(‘Kein Text vorhanden’);return;}
+const title=’KlarBrief: ’+(document.getElementById(‘res-title’)?.textContent||‘Antwort’);
+if(navigator.share){
+navigator.share({title,text:txt}).then(()=>toast(‘✓ Geteilt’)).catch(()=>{});
+}
+}
+
+function printResponse(){const txt=document.getElementById(‘response-text’)?.value||’’;if(!txt){toast(‘Kein Text’);return;}document.getElementById(‘print-meta’).textContent=(document.getElementById(‘res-title’)?.textContent||‘Dokument’)+’ · ’+new Date().toLocaleDateString(‘de-CH’,{day:‘2-digit’,month:‘long’,year:‘numeric’});document.getElementById(‘print-body’).textContent=txt;document.getElementById(‘print-area’).style.display=‘block’;window.print();setTimeout(()=>document.getElementById(‘print-area’).style.display=‘none’,500);}
+
+// BUDGET MODAL
+function openBudgetModal(){const box=document.getElementById(‘budget-edit’);box.innerHTML=’’;Object.keys(budgets).forEach(cat=>{const c=CM[cat];if(!c)return;const row=document.createElement(‘div’);row.className=‘kv’;row.innerHTML=’<div style="display:flex;align-items:center;gap:9px"><div class="cat-ico" style="width:32px;height:32px;background:'+c.bg+'">’+c.icon+’</div><div style="font-size:.86rem;font-weight:500">’+cat+’</div></div><div><input type="number" id="be-'+cat+'" value="'+budgets[cat]+'" style="width:90px;text-align:right;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:6px 9px;font-family:\'Lora\',serif;font-size:.9rem;font-weight:600;color:var(--ink);outline:none"></div>’;box.appendChild(row);});document.getElementById(‘budget-modal’).classList.add(‘open’);}
+function closeBudgetModal(e){if(e.target===document.getElementById(‘budget-modal’))document.getElementById(‘budget-modal’).classList.remove(‘open’);}
+function saveBudgetLimits(){Object.keys(budgets).forEach(cat=>{const i=document.getElementById(‘be-’+cat);if(i)budgets[cat]=parseFloat(i.value)||0;});saveJSON(STORAGE_KEYS.budget,budgets);document.getElementById(‘budget-modal’).classList.remove(‘open’);renderBudget();renderHome();toast(‘Budget-Limits gespeichert ✓’);}
+
+// ENTRY MODAL
+function openEntryModal(cat){
+const c=CM[cat]||{icon:‘📦’};
+const entries=budgetEntries.filter(e=>e.cat===cat).sort((a,b)=>(b.date||’’).localeCompare(a.date||’’));
+document.getElementById(‘entry-modal-ico’).textContent=c.icon;document.getElementById(‘entry-modal-title’).textContent=cat;
+const total=entries.reduce((s,e)=>s+(e.type===‘out’?-e.amount:e.amount),0);
+document.getElementById(‘entry-modal-sum’).textContent=entries.length+’ Einträge · Saldo: ‘+(total>=0?’+’:’’)+total.toFixed(2)+’ CHF’;
+const list=document.getElementById(‘entry-modal-list’);
+if(!entries.length){list.innerHTML=’<div class="entry-empty">Noch keine Einträge.</div>’;}
+else{list.innerHTML=’’;entries.forEach(e=>{const row=document.createElement(‘div’);row.className=‘entry-row’;row.innerHTML=’<div class="entry-main"><div class="entry-label">’+escapeHtml(e.label)+’</div><div class="entry-meta">’+escapeHtml(e.date||’’)+(e.recurring?’ · 🔁’:’’)+’</div></div><div class="entry-amt '+(e.type==='out'?'out':'in')+'">’+(e.type===‘out’?‘−’:’+’)+’ CHF ‘+Number(e.amount||0).toFixed(2)+’</div><button class="entry-edit">✏️</button><button class="entry-del">✕</button>’;row.querySelector(’.entry-edit’).onclick=()=>openEditEntry(e.id);row.querySelector(’.entry-del’).onclick=()=>deleteBudgetEntry(e.id,cat);list.appendChild(row);});}
+document.getElementById(‘entry-modal-add’).onclick=()=>{document.getElementById(‘entry-modal’).classList.remove(‘open’);selCat=cat;selType=‘out’;renderAdd();navTo(‘add’);};
+document.getElementById(‘entry-modal’).classList.add(‘open’);
+}
+function closeEntryModal(e){if(e.target===document.getElementById(‘entry-modal’))document.getElementById(‘entry-modal’).classList.remove(‘open’);}
+function deleteBudgetEntry(id,cat){budgetEntries=budgetEntries.filter(e=>e.id!==id);saveJSON(STORAGE_KEYS.budgetEntries,budgetEntries);renderBudget();renderHome();openEntryModal(cat);toast(‘Eintrag gelöscht ✓’);}
+
+let editEntryId=null,editSelType=‘out’,editSelCat=‘Lebensmittel’,editRecurring=false;
+function openEditEntry(id){const e=budgetEntries.find(x=>x.id===id);if(!e)return;editEntryId=id;editSelType=e.type||‘out’;editSelCat=e.cat||‘Lebensmittel’;editRecurring=!!e.recurring;document.getElementById(‘edit-amount’).value=Number(e.amount||0).toFixed(2);document.getElementById(‘edit-label’).value=e.label||’’;document.getElementById(‘edit-date’).value=e.date||new Date().toISOString().split(‘T’)[0];document.getElementById(‘edit-rec-switch’).classList.toggle(‘on’,editRecurring);renderEditCatGrid();updateEditTypeButtons();document.getElementById(‘edit-entry-modal’).classList.add(‘open’);}
+function editSetType(t){editSelType=t;editSelCat=t===‘out’?‘Lebensmittel’:‘Lohn’;renderEditCatGrid();updateEditTypeButtons();}
+function updateEditTypeButtons(){document.getElementById(‘edit-tt-out’).className=‘tt out’+(editSelType===‘out’?’ active’:’’);document.getElementById(‘edit-tt-in’).className=‘tt in’+(editSelType===‘in’?’ active’:’’);}
+function editToggleRecurring(){editRecurring=!editRecurring;document.getElementById(‘edit-rec-switch’).classList.toggle(‘on’,editRecurring);}
+function renderEditCatGrid(){const grid=document.getElementById(‘edit-cat-grid’);grid.innerHTML=’’;const show=editSelType===‘out’?CATS.filter(c=>![‘Lohn’,‘Soziales’].includes(c.id)):CATS.filter(c=>[‘Lohn’,‘Soziales’,‘Sonstiges’,‘Sparen’].includes(c.id));if(!show.find(c=>c.id===editSelCat))editSelCat=show[0]?.id||‘Sonstiges’;show.forEach(c=>{const b=document.createElement(‘div’);b.className=‘cat-btn’+(c.id===editSelCat?’ sel’:’’);b.innerHTML=’<span class="cat-btn-i">’+c.icon+’</span><span class="cat-btn-l">’+c.id+’</span>’;b.onclick=()=>{editSelCat=c.id;document.querySelectorAll(’#edit-cat-grid .cat-btn’).forEach(x=>x.classList.remove(‘sel’));b.classList.add(‘sel’);};grid.appendChild(b);});}
+function saveEditEntry(){const amount=parseFloat(document.getElementById(‘edit-amount’).value);const label=document.getElementById(‘edit-label’).value.trim();const date=document.getElementById(‘edit-date’).value;if(!amount||amount<=0){toast(‘Bitte Betrag eingeben’);return;}if(!label){toast(‘Bitte Bezeichnung eingeben’);return;}const idx=budgetEntries.findIndex(x=>x.id===editEntryId);if(idx===-1)return;budgetEntries[idx]={…budgetEntries[idx],type:editSelType,cat:editSelCat,label,amount,date,recurring:editRecurring};saveJSON(STORAGE_KEYS.budgetEntries,budgetEntries);document.getElementById(‘edit-entry-modal’).classList.remove(‘open’);renderBudget();renderHome();toast(‘Eintrag gespeichert ✓’);}
+function deleteCurrentEditEntry(){if(editEntryId==null)return;budgetEntries=budgetEntries.filter(e=>e.id!==editEntryId);saveJSON(STORAGE_KEYS.budgetEntries,budgetEntries);document.getElementById(‘edit-entry-modal’).classList.remove(‘open’);renderBudget();renderHome();toast(‘Eintrag gelöscht ✓’);}
+
+// ADD CAT
+const NEWCAT_EMOJIS=[‘🐱’,‘🐶’,‘🐠’,‘🌿’,‘🎸’,‘🎮’,‘⚽’,‘🧘’,‘🚴’,‘✈️’,‘📚’,‘🎨’,‘🍷’,‘💊’,‘🧹’,‘🔧’,‘💡’,‘🎁’,‘👶’,‘💍’];
+const NEWCAT_COLORS=[’#1A4870’,’#2A6B48’,’#C0392B’,’#B07D18’,’#5A3A8A’,’#B86018’,’#1A7070’,’#555’,’#2980b9’,’#8e44ad’,’#16a085’,’#d35400’];
+let newcatEmoji=‘🐱’,newcatColor=’#1A4870’;
+function openAddCatModal(){const eg=document.getElementById(‘newcat-emojis’);eg.innerHTML=’’;NEWCAT_EMOJIS.forEach(e=>{const d=document.createElement(‘div’);d.className=‘emoji-opt’+(e===newcatEmoji?’ sel’:’’);d.textContent=e;d.onclick=()=>{newcatEmoji=e;eg.querySelectorAll(’.emoji-opt’).forEach(x=>x.classList.remove(‘sel’));d.classList.add(‘sel’);};eg.appendChild(d);});const cg=document.getElementById(‘newcat-colors’);cg.innerHTML=’’;NEWCAT_COLORS.forEach(c=>{const d=document.createElement(‘div’);d.className=‘color-opt’+(c===newcatColor?’ sel’:’’);d.style.background=c;d.onclick=()=>{newcatColor=c;cg.querySelectorAll(’.color-opt’).forEach(x=>x.classList.remove(‘sel’));d.classList.add(‘sel’);};cg.appendChild(d);});document.getElementById(‘newcat-name’).value=’’;document.getElementById(‘addcat-modal’).classList.add(‘open’);}
+function closeAddCatModal(e){if(e.target===document.getElementById(‘addcat-modal’))document.getElementById(‘addcat-modal’).classList.remove(‘open’);}
+function saveNewCat(){const name=document.getElementById(‘newcat-name’).value.trim();if(!name){toast(‘Bitte Namen eingeben’);return;}if(CM[name]){toast(‘Kategorie existiert bereits’);return;}const bg=newcatColor+‘22’;const cat={id:name,icon:newcatEmoji,color:newcatColor,bg};CATS.push(cat);CM[name]=cat;budgets[name]=0;saveJSON(STORAGE_KEYS.budget,budgets);document.getElementById(‘addcat-modal’).classList.remove(‘open’);renderBudget();renderAdd();toast(‘✓ Kategorie «’+name+’» hinzugefügt’);}
+
+// HAUSHALT
+function updateKantonHint(){
+const kanton=document.getElementById(‘em-kanton’)?.value||‘AG’;
+const hints={
+AG:“Kreisschreiben OGer Aargau · SchKG Art. 93 · Grundbedarf CHF 1’200”,
+ZH:“Kreisschreiben OGer Zürich · SchKG Art. 93 · Grundbedarf CHF 1’200”,
+BE:“Kreisschreiben OGer Bern · SchKG Art. 93 · Grundbedarf CHF 1’200”,
+BS:“Appellationsgericht Basel-Stadt · Grundbedarf CHF 1’300 (erhöht)”,
+BL:“Kantonsgericht Basel-Landschaft · Grundbedarf CHF 1’200”,
+LU:“Kreisschreiben OGer Luzern · Grundbedarf CHF 1’200”,
+SG:“Kantonsgericht St. Gallen · Grundbedarf CHF 1’200”,
+SO:“Kreisschreiben OGer Solothurn · Grundbedarf CHF 1’200”,
+TI:“Tribunale d’appello Ticino · Grundbedarf CHF 1’200”,
+VD:“Cour d’appel Vaud · Grundbedarf CHF 1’200”,
+GE:“Cour de justice Genève · Grundbedarf CHF 1’300 (erhöht)”,
+VS:“Tribunal cantonal Valais · Grundbedarf CHF 1’200”,
+FR:“Tribunal cantonal Fribourg · Grundbedarf CHF 1’200”,
+GR:“Kantonsgericht Graubünden · Grundbedarf CHF 1’200”,
+TG:“Kreisschreiben OGer Thurgau · Grundbedarf CHF 1’200”,
+ZG:“Kantonsgericht Zug · Grundbedarf CHF 1’250 (leicht erhöht)”,
+SH:“Kreisschreiben OGer Schaffhausen · Grundbedarf CHF 1’200”,
+SZ:“Kantonsgericht Schwyz · Grundbedarf CHF 1’200”,
+OW:“Kantonsgericht Obwalden · Grundbedarf CHF 1’200”,
+NW:“Kantonsgericht Nidwalden · Grundbedarf CHF 1’200”,
+UR:“Kantonsgericht Uri · Grundbedarf CHF 1’200”,
+GL:“Kantonsgericht Glarus · Grundbedarf CHF 1’200”,
+JU:“Tribunal cantonal Jura · Grundbedarf CHF 1’200”,
+NE:“Tribunal cantonal Neuchâtel · Grundbedarf CHF 1’200”,
+}
+const hint=document.getElementById(‘kanton-hint’);
+if(hint)hint.textContent=hints[kanton]||‘Kantonales Gericht · SchKG Art. 93’;
+}
+function toggleHaushaltPanel(){const p=document.getElementById(‘haushalt-panel’);const t=document.getElementById(‘haushalt-toggle’);if(!p||!t)return;const open=p.style.display===‘none’||!p.style.display;p.style.display=open?‘block’:‘none’;t.textContent=open?‘Schliessen ↑’:‘Berechnen →’;}
+
+function berechneExistenzminimumMitKI(){berechneExistenzminimum();}
+function berechneExistenzminimum(){
+const status=document.getElementById(‘user-status’)?.value||‘alleinstehend’;
+const kanton=document.getElementById(‘em-kanton’)?.value||‘AG’;
+const ky=parseInt(document.getElementById(‘kids-young’)?.value||‘0’,10)||0;
+const ko=parseInt(document.getElementById(‘kids-old’)?.value||‘0’,10)||0;
+const miete=parseFloat(document.getElementById(‘em-miete’)?.value||‘0’)||0;
+const kk=parseFloat(document.getElementById(‘em-kk’)?.value||‘0’)||0;
+const berufskosten=parseFloat(document.getElementById(‘em-berufskosten’)?.value||‘0’)||0;
+const steuern=parseFloat(document.getElementById(‘em-steuern’)?.value||‘0’)||0;
+
+// Kantonsspezifische Grundbeträge nach SchKG Art. 93 + kantonale Kreisschreiben
+const KANTON_BASE={
+AG:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘OGer AG, Kreisschreiben 2024’},
+ZH:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘OGer ZH, Kreisschreiben 2024’},
+BE:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘OGer BE, Kreisschreiben 2024’},
+BS:{allein:1300,paar:1800,alleinErz:1450,kind10:450,kind10p:650,quelle:‘Appellationsgericht BS 2024’},
+BL:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Kantonsgericht BL 2024’},
+LU:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘OGer LU, Kreisschreiben 2024’},
+SG:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Kantonsgericht SG 2024’},
+SO:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘OGer SO 2024’},
+TI:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Tribunale d'appello TI 2024’},
+VD:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Cour d'appel VD 2024’},
+GE:{allein:1300,paar:1850,alleinErz:1450,kind10:450,kind10p:650,quelle:‘Cour de justice GE 2024’},
+VS:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Tribunal cantonal VS 2024’},
+FR:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Tribunal cantonal FR 2024’},
+GR:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Kantonsgericht GR 2024’},
+TG:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘OGer TG 2024’},
+ZG:{allein:1250,paar:1750,alleinErz:1400,kind10:420,kind10p:620,quelle:‘Kantonsgericht ZG 2024’},
+SH:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘OGer SH 2024’},
+SZ:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Kantonsgericht SZ 2024’},
+OW:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Kantonsgericht OW 2024’},
+NW:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Kantonsgericht NW 2024’},
+UR:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Kantonsgericht UR 2024’},
+GL:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Kantonsgericht GL 2024’},
+JU:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Tribunal cantonal JU 2024’},
+NE:{allein:1200,paar:1700,alleinErz:1350,kind10:400,kind10p:600,quelle:‘Tribunal cantonal NE 2024’},
+};
+const K=KANTON_BASE[kanton]||KANTON_BASE[‘AG’];
+const baseMap={alleinstehend:K.allein,paar:K.paar,alleinerziehend:K.alleinErz};
+const base=baseMap[status]||K.allein;
+const kinder=(ky*K.kind10)+(ko*K.kind10p);
+const total=base+miete+kk+kinder+berufskosten+steuern;
+
+const res=document.getElementById(‘minimum-result’);
+const tot=document.getElementById(‘minimum-total’);
+const bd=document.getElementById(‘minimum-breakdown’);
+if(!res)return;
+res.style.display=‘block’;
+tot.textContent=‘CHF ‘+total.toLocaleString(‘de-CH’,{minimumFractionDigits:2})+’ / Monat’;
+
+// Kantonsnamen
+const KNAME={AG:‘Aargau’,ZH:‘Zürich’,BE:‘Bern’,BS:‘Basel-Stadt’,BL:‘Basel-Landschaft’,LU:‘Luzern’,SG:‘St. Gallen’,SO:‘Solothurn’,TI:‘Tessin’,VD:‘Waadt’,GE:‘Genf’,VS:‘Wallis’,FR:‘Freiburg’,GR:‘Graubünden’,TG:‘Thurgau’,ZG:‘Zug’,SH:‘Schaffhausen’,SZ:‘Schwyz’,OW:‘Obwalden’,NW:‘Nidwalden’,UR:‘Uri’,GL:‘Glarus’,JU:‘Jura’,NE:‘Neuenburg’};
+const kantonName=KNAME[kanton]||kanton;
+
+let html=’<div style="font-size:.7rem;color:var(--gold);font-weight:700;margin-bottom:8px">Kanton ‘+escapeHtml(kantonName)+’ · ‘+escapeHtml(K.quelle)+’</div>’;
+html+=’<div style="border-top:1px solid rgba(176,125,24,.2);margin-bottom:6px"></div>’;
+const positions=[
+{name:‘Grundbedarf (’+status+’)’,val:base,quelle:‘SchKG Art. 93’},
+{name:‘Wohnkosten’,val:miete,quelle:miete?‘Ihr Ist-Wert’:‘nicht erfasst’},
+{name:‘Krankenkassenprämie’,val:kk,quelle:kk?‘Ihr Ist-Wert’:‘nicht erfasst’},
+{name:‘Kinderzuschlag (bis 10 J.)’,val:ky*K.kind10,quelle:‘CHF ‘+K.kind10+’/Kind’},
+{name:‘Kinderzuschlag (über 10 J.)’,val:ko*K.kind10p,quelle:‘CHF ‘+K.kind10p+’/Kind’},
+{name:‘Berufskosten’,val:berufskosten,quelle:‘Ihr Ist-Wert’},
+{name:‘Steuern’,val:steuern,quelle:‘Ihr Ist-Wert’},
+].filter(p=>p.val>0);
+positions.forEach(p=>{
+html+=’<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(176,125,24,.15)"><div><span style="font-size:.8rem">’+escapeHtml(p.name)+’</span><div style="font-size:.65rem;color:var(--ink2)">’+escapeHtml(p.quelle)+’</div></div><strong style="font-size:.85rem;white-space:nowrap;padding-left:8px">CHF ‘+p.val.toFixed(2)+’</strong></div>’;
+});
+if(!miete||!kk){html+=’<div style="margin-top:8px;font-size:.72rem;color:var(--orange)">⚠️ Tipp: Miete und Krankenkassenprämie erfassen für genaues Resultat.</div>’;}
+bd.innerHTML=html;
+
+// Update haushalt storage
+try{localStorage.setItem(‘kb_haushalt’,JSON.stringify({status,kidsYoung:ky,kidsOld:ko,kanton,miete,kk,total,source:‘berechnung’}));}catch{}
+renderSchutzWall();
+toast(‘Existenzminimum ‘+kantonName+’ berechnet ✓’);
+}
+
+// =================== BACKUP / DELETE ===================
+function exportBackup(){
+const data={
+profile,settings,cases,documents,proofs,budgets,budgetEntries,
+haushalt:JSON.parse(localStorage.getItem(‘kb_haushalt’)||’{}’),
+exportedAt:new Date().toISOString(),version:‘3’
+};
+const json=JSON.stringify(data,null,2);
+// Show in modal for copy
+const ta=document.getElementById(‘backup-text’);
+if(ta)ta.value=json;
+document.getElementById(‘backup-modal’).classList.add(‘open’);
+// Also trigger download if supported
+try{
+const blob=new Blob([json],{type:‘application/json’});
+const url=URL.createObjectURL(blob);
+const a=document.createElement(‘a’);
+a.href=url;a.download=‘klarbrief-backup-’+new Date().toISOString().slice(0,10)+’.json’;
+a.click();URL.revokeObjectURL(url);
+}catch{}
+}
+
+function copyBackupText(){
+const ta=document.getElementById(‘backup-text’);
+if(!ta||!ta.value){toast(‘Nichts zu kopieren’);return;}
+navigator.clipboard?.writeText(ta.value).then(()=>toast(‘📋 Kopiert!’)).catch(()=>{
+ta.select();document.execCommand(‘copy’);toast(‘📋 Kopiert!’);
+});
+}
+
+function importFromModal(){
+const ta=document.getElementById(‘backup-text’);
+if(!ta||!ta.value.trim()){toast(‘Kein Text eingefügt’);return;}
+try{
+const data=JSON.parse(ta.value);
+if(data.profile)saveJSON(STORAGE_KEYS.profile,data.profile);
+if(data.settings)saveJSON(STORAGE_KEYS.settings,data.settings);
+if(data.cases)saveJSON(STORAGE_KEYS.cases,data.cases);
+if(data.documents)saveJSON(STORAGE_KEYS.documents,data.documents);
+if(data.proofs)saveJSON(STORAGE_KEYS.proofs,data.proofs);
+if(data.budgets)saveJSON(STORAGE_KEYS.budget,data.budgets);
+if(data.budgetEntries)saveJSON(STORAGE_KEYS.budgetEntries,data.budgetEntries);
+if(data.haushalt)localStorage.setItem(‘kb_haushalt’,JSON.stringify(data.haushalt));
+document.getElementById(‘backup-modal’).classList.remove(‘open’);
+location.reload();
+}catch(e){toast(’Fehler beim Importieren: ’+e.message);}
+}
+
+function resetAllData(){
+const allCases=loadJSON(STORAGE_KEYS.cases,[])||[];
+const allEntries=loadJSON(STORAGE_KEYS.budgetEntries,[])||[];
+const allDocs=loadJSON(STORAGE_KEYS.documents,[])||[];
+document.getElementById(‘del-cases-count’).textContent=allCases.length+’ Einträge’;
+document.getElementById(‘del-budget-count’).textContent=allEntries.length+’ Einträge’;
+document.getElementById(‘del-docs-count’).textContent=allDocs.length+’ Einträge’;
+document.getElementById(‘delete-modal’).classList.add(‘open’);
+}
+
+function confirmDeleteAll(){
+try{localStorage.clear();}catch(e){}
+cases=[];documents=[];proofs=[];
+budgets=JSON.parse(JSON.stringify(DEFAULT_BUDGETS));
+budgetEntries=[];
+profile={name:’’,address:’’,phone:’’,email:’’};
+settings={confirmOnline:true};
+try{document.getElementById(‘delete-modal’).classList.remove(‘open’);}catch(e){}
+toast(‘🗑️ Alle Daten gelöscht’);
+setTimeout(()=>{window.location.href=window.location.href.split(’?’)[0]+’?v=’+Date.now();},600);
+}
+
+// =================== NOTIFICATIONS ===================
+const SW_BLOB = `// KlarBrief Service Worker v1
+const CACHE = ‘klarbrief-v1’;
+
+self.addEventListener(‘install’, e => {
+self.skipWaiting();
+});
+
+self.addEventListener(‘activate’, e => {
+e.waitUntil(clients.claim());
+});
+
+// Handle push notifications (from server - future use)
+self.addEventListener(‘push’, e => {
+const data = e.data?.json() || {};
+e.waitUntil(
+self.registration.showNotification(data.title || ‘KlarBrief’, {
+body: data.body || ‘’,
+icon: data.icon || ‘/icon-192.png’,
+badge: ‘/icon-192.png’,
+tag: data.tag || ‘klarbrief’,
+data: data
+})
+);
+});
+
+// Handle notification click
+self.addEventListener(‘notificationclick’, e => {
+e.notification.close();
+e.waitUntil(
+clients.matchAll({type:‘window’}).then(list => {
+if(list.length) return list[0].focus();
+return clients.openWindow(’/’);
+})
+);
+});
+
+// Background sync for scheduled notifications
+self.addEventListener(‘message’, e => {
+if(e.data?.type === ‘SCHEDULE_CHECK’) {
+checkAndNotify(e.data.cases);
+}
+});
+
+function checkAndNotify(cases) {
+if(!cases || !cases.length) return;
+const today = new Date();
+today.setHours(0,0,0,0);
+
+cases.forEach(c => {
+if(!c.dueDate || c.status === ‘erledigt’) return;
+const due = new Date(c.dueDate + ‘T00:00:00’);
+const diffDays = Math.round((due - today) / 86400000);
+
+```
+let msg = null;
+if(diffDays === 0) msg = { title: '🔴 Frist heute: ' + c.title, body: 'Jetzt handeln!' };
+else if(diffDays === 1) msg = { title: '⚠️ Frist morgen: ' + c.title, body: 'Noch 1 Tag' };
+else if(diffDays === 3) msg = { title: '📅 Frist in 3 Tagen', body: c.title };
+else if(diffDays === 7) msg = { title: '📅 Frist in 1 Woche', body: c.title };
+
+if(msg) {
+  self.registration.showNotification(msg.title, {
+    body: msg.body,
+    icon: '/icon-192.png',
+    tag: 'frist-' + c.id,
+    requireInteraction: diffDays === 0,
+    data: { caseId: c.id }
+  });
+}
+```
+
+});
+}
+`;
+
+async function registerSW(){
+if(!(‘serviceWorker’ in navigator)) return null;
+try{
+const blob = new Blob([SW_BLOB], {type:‘application/javascript’});
+const url = URL.createObjectURL(blob);
+const reg = await navigator.serviceWorker.register(url, {scope:’/’});
+return reg;
+}catch(e){ console.warn(‘SW registration failed:’, e); return null; }
+}
+
+async function requestNotifications(){
+if(!(‘Notification’ in window)){
+toast(‘Benachrichtigungen werden nicht unterstützt’);
+return;
+}
+const perm = await Notification.requestPermission();
+if(perm === ‘granted’){
+await registerSW();
+localStorage.setItem(‘kb_notif’, ‘1’);
+updateNotifStatus();
+toast(‘✅ Benachrichtigungen aktiviert!’);
+scheduleNotifCheck();
+} else if(perm === ‘denied’){
+toast(‘Benachrichtigungen blockiert — bitte in Browser-Einstellungen erlauben’);
+updateNotifStatus();
+} else {
+updateNotifStatus();
+}
+}
+
+function updateNotifStatus(){
+const statusEl = document.getElementById(‘notif-status’);
+const btn = document.getElementById(‘notif-btn’);
+const testBtn = document.getElementById(‘notif-test’);
+if(!statusEl) return;
+
+if(!(‘Notification’ in window)){
+statusEl.textContent = ‘❌ Nicht unterstützt in diesem Browser’;
+statusEl.style.background = ‘var(–red-l)’;
+statusEl.style.color = ‘var(–red)’;
+if(btn) btn.style.display = ‘none’;
+return;
+}
+
+const perm = Notification.permission;
+if(perm === ‘granted’){
+statusEl.innerHTML = ‘✅ <strong>Aktiv</strong> · Erinnerungen bei 7, 3, 1 Tag und am Fristtag’;
+statusEl.style.background = ‘var(–green-l)’;
+statusEl.style.color = ‘var(–green)’;
+if(btn){ btn.textContent = ‘🔕 Deaktivieren’; btn.style.background = ‘var(–bg2)’; btn.style.color = ‘var(–ink)’; btn.style.border = ‘1px solid var(–border)’; }
+if(testBtn) testBtn.style.display = ‘block’;
+if(btn) btn.onclick = () => { localStorage.removeItem(‘kb_notif’); updateNotifStatus(); toast(‘Benachrichtigungen deaktiviert’); };
+} else if(perm === ‘denied’){
+statusEl.innerHTML = ‘🚫 <strong>Blockiert</strong> · In Browser-Einstellungen erlauben’;
+statusEl.style.background = ‘var(–red-l)’;
+statusEl.style.color = ‘var(–red)’;
+if(btn){ btn.textContent = ‘⚙️ Browser-Einstellungen öffnen’; btn.onclick = () => toast(‘Einstellungen > Datenschutz > Benachrichtigungen’); }
+} else {
+statusEl.innerHTML = ‘⭕ <strong>Nicht aktiviert</strong> · Tippe zum Aktivieren’;
+statusEl.style.background = ‘var(–bg2)’;
+statusEl.style.color = ‘var(–ink2)’;
+if(btn){ btn.textContent = ‘🔔 Benachrichtigungen aktivieren’; btn.onclick = requestNotifications; }
+}
+}
+
+function testNotification(){
+if(Notification.permission !== ‘granted’){ toast(‘Zuerst Benachrichtigungen aktivieren’); return; }
+const n = new Notification(‘⚓ KlarBrief Test’, {
+body: ‘Benachrichtigungen funktionieren! ✅’,
+icon: ‘data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">⚓</text></svg>’,
+tag: ‘test’
+});
+setTimeout(() => n.close(), 4000);
+toast(‘Test-Benachrichtigung gesendet’);
+}
+
+function scheduleNotifCheck(){
+if(Notification.permission !== ‘granted’) return;
+if(!localStorage.getItem(‘kb_notif’)) return;
+
+const allCases = loadJSON(STORAGE_KEYS.cases, []) || [];
+const openCases = allCases.filter(c => c.status !== ‘erledigt’ && c.dueDate);
+if(!openCases.length) return;
+
+const today = new Date(); today.setHours(0,0,0,0);
+
+openCases.forEach(c => {
+const due = new Date(c.dueDate + ‘T00:00:00’);
+const diffDays = Math.round((due - today) / 86400000);
+
+```
+let title = null, body = null;
+if(diffDays === 0){ title = '🔴 Frist heute!'; body = c.title + ' — Jetzt handeln!'; }
+else if(diffDays === 1){ title = '⚠️ Frist morgen'; body = c.title; }
+else if(diffDays === 3){ title = '📅 Frist in 3 Tagen'; body = c.title; }
+else if(diffDays === 7){ title = '📅 Frist in 1 Woche'; body = c.title; }
+
+if(title && Notification.permission === 'granted'){
+  setTimeout(() => {
+    const n = new Notification(title, {
+      body,
+      icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">⚓</text></svg>',
+      tag: 'frist-' + c.id,
+      requireInteraction: diffDays === 0
+    });
+    n.onclick = () => { n.close(); window.focus(); navTo('cases'); };
+  }, 1500);
+}
+```
+
+});
+}
+
+async function initNotifications(){
+updateNotifStatus();
+if(localStorage.getItem(‘kb_notif’) && Notification.permission === ‘granted’){
+await registerSW();
+// Check once per day
+const lastCheck = localStorage.getItem(‘kb_notif_check’);
+const today = new Date().toISOString().slice(0,10);
+if(lastCheck !== today){
+localStorage.setItem(‘kb_notif_check’, today);
+setTimeout(scheduleNotifCheck, 3000);
+}
+}
+}
+
+function updateScanShare(){
+const nb=document.getElementById(‘scan-native-btn’);
+if(nb)nb.style.display=navigator.share?‘flex’:‘none’;
+}
+
+function scanShare(channel){
+const txt=document.getElementById(‘scan-text’)?.value.trim()||’’;
+if(!txt){toast(‘Bitte zuerst Text eingeben’);return;}
+if(channel===‘whatsapp’){
+window.open(‘https://wa.me/?text=’+encodeURIComponent(txt),’_blank’);
+} else if(channel===‘email’){
+// Copy text first, then open mail app empty (iOS mailto body limit workaround)
+const copy=()=>{
+if(navigator.clipboard){return navigator.clipboard.writeText(txt);}
+const t=document.createElement(‘textarea’);t.value=txt;document.body.appendChild(t);t.select();document.execCommand(‘copy’);document.body.removeChild(t);return Promise.resolve();
+};
+copy().then(()=>{
+toast(‘📋 Text kopiert — Mail-App öffnet sich, einfach einfügen’);
+setTimeout(()=>{
+const a=document.createElement(‘a’);
+a.href=‘mailto:?subject=’+encodeURIComponent(‘Nachricht’);
+document.body.appendChild(a);a.click();document.body.removeChild(a);
+},600);
+});
+} else if(channel===‘copy’){
+if(navigator.clipboard){
+navigator.clipboard.writeText(txt).then(()=>toast(‘📋 Kopiert!’)).catch(()=>{
+const t=document.createElement(‘textarea’);t.value=txt;document.body.appendChild(t);t.select();document.execCommand(‘copy’);document.body.removeChild(t);toast(‘📋 Kopiert!’);
+});
+} else {
+const t=document.createElement(‘textarea’);t.value=txt;document.body.appendChild(t);t.select();document.execCommand(‘copy’);document.body.removeChild(t);toast(‘📋 Kopiert!’);
+}
+} else if(channel===‘native’){
+if(navigator.share){
+navigator.share({title:‘KlarBrief’,text:txt}).then(()=>toast(‘✓ Geteilt’)).catch(()=>{
+// Fallback: copy to clipboard
+if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast(‘📋 In Zwischenablage kopiert’));}
+});
+} else {
+// Fallback if no native share
+if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast(‘📋 Kopiert — jetzt einfügen’));}
+}
+}
+}
+
+function setTheme(val){
+const root=document.documentElement;
+if(val===‘dark’)root.setAttribute(‘data-theme’,‘dark’);
+else if(val===‘light’)root.setAttribute(‘data-theme’,‘light’);
+else root.removeAttribute(‘data-theme’);
+localStorage.setItem(‘kb_theme’,val);
+const sel=document.getElementById(‘st-theme’);
+if(sel)sel.value=val;
+}
+
+function initTheme(){
+const saved=localStorage.getItem(‘kb_theme’)||‘auto’;
+setTheme(saved);
+}
+
+// =================== ONBOARDING ===================
+const OB_KEY=‘kb_onboarding_v1’;
+let obStep=0,obStatus=‘alleinstehend’,obKidsYoung=0,obKidsOld=0;
+const OB_TOTAL=4;
+
+function obShow(){
+const el=document.getElementById(‘onboarding’);if(!el)return;
+el.style.display=‘flex’;
+setTimeout(()=>el.classList.add(‘show’),30);
+obGoTo(0);
+}
+function obHide(){
+const el=document.getElementById(‘onboarding’);if(!el)return;
+el.classList.remove(‘show’);
+setTimeout(()=>el.style.display=‘none’,400);
+}
+function obGoTo(n){
+obStep=n;
+const steps=document.getElementById(‘ob-steps’);
+if(steps)steps.style.transform=‘translateX(-’+(n*100)+’%)’;
+for(let i=0;i<=OB_TOTAL;i++){const d=document.getElementById(‘ob-dot-’+i);if(d)d.className=‘ob-dot’+(i===n?’ active’:’’);}
+const prog=document.getElementById(‘ob-prog’);if(prog)prog.style.width=(n/OB_TOTAL*100)+’%’;
+const btn=document.getElementById(‘ob-btn’);
+if(btn)btn.textContent=n===0?‘Los geht's →’:n===OB_TOTAL?‘✓ App starten’:‘Weiter →’;
+}
+function obNext(){
+if(obStep===3){
+const inp=document.getElementById(‘ob-apikey-inp’);
+const err=document.getElementById(‘ob-apikey-err’);
+const val=(inp?.value||’’).trim();
+if(val&&!val.startsWith(‘sk-ant-’)){if(err){err.style.display=‘block’;err.textContent=‘Muss mit „sk-ant-” beginnen.’;}return;}
+if(err)err.style.display=‘none’;
+if(val)setApiKey(val);
+}
+if(obStep<OB_TOTAL)obGoTo(obStep+1);
+else obFinish();
+}
+function obSelectStatus(v){
+obStatus=v;
+[‘allein’,‘paar’,‘allein-erz’].forEach(id=>{const el=document.getElementById(‘ob-c-’+id);if(el)el.classList.remove(‘sel’);});
+const map={alleinstehend:‘allein’,paar:‘paar’,alleinerziehend:‘allein-erz’};
+const sel=document.getElementById(‘ob-c-’+map[v]);if(sel)sel.classList.add(‘sel’);
+}
+function obSetKids(group,val){
+if(group===‘young’)obKidsYoung=val;else obKidsOld=val;
+const rowId=group===‘young’?‘ob-kids-young-row’:‘ob-kids-old-row’;
+const row=document.getElementById(rowId);if(!row)return;
+row.querySelectorAll(’.ob-kids-box’).forEach((b,i)=>b.classList.toggle(‘sel’,i===val));
+}
+function obFinish(){
+const nameInp=document.getElementById(‘ob-name’);
+const name=(nameInp?.value.trim())||’’;
+if(name)profile.name=name;
+saveJSON(STORAGE_KEYS.profile,profile);
+const kanton=document.getElementById(‘ob-kanton’)?.value||‘AG’;
+const base={alleinstehend:1200,paar:1700,alleinerziehend:1350}[obStatus]||1200;
+const kinder=(obKidsYoung*400)+(obKidsOld*600);
+const total=base+kinder;
+try{localStorage.setItem(‘kb_haushalt’,JSON.stringify({status:obStatus,kidsYoung:obKidsYoung,kidsOld:obKidsOld,kanton,total,source:‘onboarding’}));}catch{}
+// sync to budget screen form
+const se=document.getElementById(‘user-status’);if(se)se.value=obStatus;
+const ke=document.getElementById(‘em-kanton’);if(ke)ke.value=kanton;
+try{localStorage.setItem(OB_KEY,‘1’);}catch{}
+renderHome();renderBudget();renderSchutzWall();renderSettings();
+obHide();
+const vorname=name.split(’ ‘)[0];
+setTimeout(()=>toast(‘🎉 Willkommen’+(vorname?’ ‘+vorname:’’)+’!’),450);
+}
+function obSkip(){
+try{localStorage.setItem(OB_KEY,‘1’);}catch{}
+obHide();
+toast(‘Onboarding übersprungen’);
+}
+
+function checkOnboarding(){
+try{if(!localStorage.getItem(OB_KEY))setTimeout(obShow,600);}catch{}
+}
+
+// =================== INIT ===================
+renderAdd();renderBudget();renderHome();renderCases();renderSettings();tick();setInterval(tick,10000);updateApiKeyStatus();
+initTheme();
+checkOnboarding();
+initNotifications();
+updateScanShare();
+</script>
+
+<span id="home-month-lbl" style="display:none"></span>
+<span id="res-title-wrap" style="display:none"></span>
+<span id="result-modul-bar" style="display:none"></span>
+<span id="schutz-kanton-lbl" style="display:none"></span>
+<button id="btn-share-native" style="display:none"></button>
+
+</body>
+</html>
